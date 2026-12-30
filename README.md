@@ -1,0 +1,1 @@
+# global-social-contract-2.2
