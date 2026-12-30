@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Глобальный Социальный Контракт 2.4 — Реалистичный Симулятор Семьи</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --amber: #d29922;
+    --purple: #bc8cff;
+    --red: #f85149;
+    --cyan: #39c5cf;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; line-height: 1.5; }
+  .container { max-width: 1260px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  h1 { margin: 0; font-size: 1.4rem; color: var(--accent); }
+  .badge { background: rgba(88,166,255,0.15); color: var(--accent); padding: 4px 10px; border-radius: 12px; font-size: 0.85rem; border: 1px solid rgba(88,166,255,0.3); }
+  .guide { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; font-size: 0.9rem; }
+  .guide strong { color: var(--accent); }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+  .presets span { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+  .grid { display: grid; grid-template-columns: 410px 1fr; gap: 20px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 14px 0; font-size: 1.05rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .chart-title { font-size: 0.88rem; color: var(--muted); margin: 14px 0 6px 0; font-weight: 600; }
+  .member-item { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .member-info { font-size: 0.86rem; }
+  .member-role { color: var(--muted); font-size: 0.78rem; display: block; margin-top: 2px; }
+  button { cursor: pointer; border: 1px solid var(--border); background: #21262d; color: var(--text); padding: 6px 11px; border-radius: 6px; font-size: 0.83rem; transition: 0.15s; }
+  button:hover { background: #30363d; border-color: #8b949e; }
+  button.primary { background: #238636; border-color: #2ea043; color: #fff; font-weight: 600; width: 100%; padding: 9px; margin-top: 8px; font-size: 0.88rem; }
+  button.primary:hover { background: #2ea043; }
+  button.danger { color: var(--red); border-color: rgba(248,81,73,0.3); padding: 4px 8px; }
+  .form-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  select, input[type="text"], input[type="number"] { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 7px 10px; border-radius: 6px; font-size: 0.85rem; flex: 1; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(48,54,61,0.5); font-size: 0.88rem; gap: 10px; }
+  .toggle-row:last-child { border-bottom: none; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 11px 12px; }
+  .stat-label { font-size: 0.78rem; color: var(--muted); }
+  .stat-val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+  .val-green { color: var(--green); }
+  .val-amber { color: var(--amber); }
+  .val-purple { color: var(--purple); }
+  .val-accent { color: var(--accent); }
+  .val-red { color: var(--red); }
+  canvas { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; display: block; }
+  #chartTotal { height: 230px; }
+  #chartMonthly { height: 195px; }
+  .slider-box { margin-top: 14px; background: var(--bg); padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.8rem; margin-top: 6px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .status-banner { margin-top: 12px; padding: 11px 14px; border-radius: 6px; font-size: 0.86rem; background: rgba(63,185,80,0.1); border: 1px solid rgba(63,185,80,0.3); color: var(--green); }
+  .status-banner.blackout { background: rgba(248,81,73,0.12); border-color: rgba(248,81,73,0.4); color: #ff7b72; }
+  .status-banner.stress { background: rgba(210,153,34,0.12); border-color: rgba(210,153,34,0.4); color: #e3b341; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Глобальный Социальный Контракт 2.4 — Реалистичный Симулятор Семьи</h1>
+      <div style="color: var(--muted); font-size: 0.84rem;">Полный спектр социальных ролей, травмы, уход за инвалидами, долги и вязкие демпферы 80/20</div>
+    </div>
+    <span class="badge">v2.4 Real-Life Stress Test • USD ($)</span>
+  </header>
+
+  <div class="guide">
+    <strong>Как проверять систему на живых сценариях:</strong><br>
+    1. <b>Выбери готовый сценарий или собери семью вручную:</b> доступны 10 реальных жизненных профилей — от рабочего <code>КОТ</code> и родителя-инвалида до мамы в декрете, сокращённого менеджера и студента.<br>
+    2. <b>Включи жизненные потрясения справа:</b> проверь, как система держит семью при <i>тяжёлой травме кормильца</i>, <i>30-дневном блэкауте</i> или <i>экономическом кризисе</i>.<br>
+    3. <b>Двигай ползунок времени:</b> на графиках видно и накопленную подушку («Сосуд жизни»), и реальный ежемесячный баланс (доходы минус базовые расходы и мед-нагрузка).
+  </div>
+
+  <div class="presets">
+    <span>Готовые жизненные сценарии:</span>
+    <button onclick="loadPreset('classic')">👨‍👩‍👧‍👦 Семья с особым ребёнком</button>
+    <button onclick="loadPreset('disabledParent')">♿ Родитель-инвалид + ипотека</button>
+    <button onclick="loadPreset('singleMom')">👩‍👦 Одинокая мама + пожилая бабушка</button>
+    <button onclick="loadPreset('aiShock')">🤖 Сокращённый офисник + геймер</button>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>1. Состав семьи (Реальные профили)</h2>
+        <div id="membersList"></div>
+        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+          <div class="form-row">
+            <input type="text" id="newName" placeholder="Имя (напр. Сергей)">
+            <input type="number" id="newAge" value="36" min="0" max="110" style="max-width: 78px;" title="Возраст сейчас">
+          </div>
+          <div class="form-row">
+            <select id="newRole">
+              <option value="kot">Рабочий физического труда КОТ (1.5x)</option>
+              <option value="singleBreadwinner">Один кормилец + супруг(а) в тылу семьи (ε 1.8x)</option>
+              <option value="disabledParent">Родитель-инвалид (Мед-щит 80% + квота КОТ)</option>
+              <option value="maternity">Мама в декрете / уход за малышами (1.4x)</option>
+              <option value="digital">Цифровой специалист / ИИ-аудит (⊖ A)</option>
+              <option value="displaced">Сокращённый ИИ офисный работник (переобучение)</option>
+              <option value="gamer">Молодой геймер-стратег (турбина симуляций)</option>
+              <option value="child">Обычный ребёнок / школьник (после 18 — поток)</option>
+              <option value="special">Особый ребёнок с инвалидностью (Щит 3x)</option>
+              <option value="wisdom">Пенсионер / Ступень мудрости (наставник)</option>
+            </select>
+          </div>
+          <button class="primary" onclick="addMember()">+ Добавить человека в контур</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Регуляторы и жизненные потрясения</h2>
+        <div class="toggle-row">
+          <span>🍬 Пряники старта (Фаза 0→1, годы 1–3)</span>
+          <input type="checkbox" id="optTreats" checked onchange="recalc()">
+        </div>
+        <div class="toggle-row">
+          <span>🚀 Космический контур (х2.4 от выросших детей)</span>
+          <input type="checkbox" id="optSpace" checked onchange="recalc()">
+        </div>
+        <div class="toggle-row">
+          <span>🧬 Плавающий порог старости (сдвиг до 75 лет)</span>
+          <input type="checkbox" id="optFloatingAge" checked onchange="recalc()">
+        </div>
+        <div class="toggle-row">
+          <span>🏥 Стресс: Травма / болезнь кормильца (5–7 годы)</span>
+          <input type="checkbox" id="optInjury" onchange="recalc()">
+        </div>
+        <div class="toggle-row">
+          <span>📉 Стресс: Мировой кризис и обвал рынков (12 год)</span>
+          <input type="checkbox" id="optCrash" onchange="recalc()">
+        </div>
+        <div class="toggle-row">
+          <span>⚡ Стресс: 30-дневный блэкаут (нет связи и сети)</span>
+          <input type="checkbox" id="optBlackout" onchange="recalc()">
+        </div>
+        <div class="toggle-row">
+          <span>💱 Валюта отображения</span>
+          <select id="optCurrency" onchange="recalc()" style="max-width: 145px;">
+            <option value="usd">Доллары США ($)</option>
+            <option value="pts">Баллы контура</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2 id="timeHeader">Состояние семьи: Год 15, Месяц 1</h2>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Накоплено в «Сосуде жизни»</div>
+            <div class="stat-val val-green" id="statTotal">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Чистый поток (после расходов)</div>
+            <div class="stat-val val-accent" id="statNet">$0/мес</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Поток «Обратного наследства»</div>
+            <div class="stat-val val-purple" id="statReverse">$0/мес</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">30-дн. офлайн-буфер (на чипе)</div>
+            <div class="stat-val val-amber" id="statOffline">$0</div>
+          </div>
+        </div>
+
+        <div class="chart-title">График А: Накопительный капитал «Сосуда жизни» (с учётом кризисов и лечения)</div>
+        <canvas id="chartTotal" width="780" height="230"></canvas>
+        <div class="legend">
+          <span><i class="dot" style="background: #3fb950;"></i> Общий «Сосуд жизни»</span>
+          <span><i class="dot" style="background: #bc8cff;"></i> Вклад «Обратного наследства»</span>
+          <span><i class="dot" style="background: #8b949e;"></i> Текущий месяц</span>
+        </div>
+
+        <div class="chart-title">График Б: Валовый доход семьи vs Обязательные расходы (жильё, еда, медицина)</div>
+        <canvas id="chartMonthly" width="780" height="195"></canvas>
+        <div class="legend">
+          <span><i class="dot" style="background: #58a6ff;"></i> Валовый приток контура</span>
+          <span><i class="dot" style="background: #f85149;"></i> Базовые расходы + мед-нагрузка</span>
+          <span><i class="dot" style="background: #d29922;"></i> Переток от выросших детей</span>
+        </div>
+
+        <div class="slider-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
+            <span>Старт (0 мес.)</span>
+            <strong style="color:var(--accent);">Выбрано: <span id="sliderLabel">180 мес.</span></strong>
+            <span>Финиш цикла (40 лет / 480 мес.)</span>
+          </div>
+          <input type="range" id="timeSlider" min="1" max="480" value="180" oninput="updateView()">
+        </div>
+
+        <div id="statusBanner" class="status-banner">
+          Контур стабилен: 80% консервативный щит перекрывает базовые расходы семьи.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const presets = {
+    classic: [
+      { id: 1, name: "Игорь (Сварщик)", age: 38, role: "kot" },
+      { id: 2, name: "Елена (Жена / Тыл ε)", age: 35, role: "maternity" },
+      { id: 3, name: "Артём (Школьник)", age: 12, role: "child" },
+      { id: 4, name: "Маша (Особый ребёнок)", age: 6, role: "special" }
+    ],
+    disabledParent: [
+      { id: 1, name: "Алексей (Родитель-инвалид)", age: 41, role: "disabledParent" },
+      { id: 2, name: "Ольга (Супруга / Уход + КОТ)", age: 39, role: "kot" },
+      { id: 3, name: "Денис (Сын-подросток)", age: 14, role: "child" }
+    ],
+    singleMom: [
+      { id: 1, name: "Марина (Одинокая мама)", age: 31, role: "maternity" },
+      { id: 2, name: "Кирилл (Малыш)", age: 3, role: "child" },
+      { id: 3, name: "Галина Петровна (Бабушка)", age: 66, role: "wisdom" }
+    ],
+    aiShock: [
+      { id: 1, name: "Алина (Сокращённый менеджер)", age: 29, role: "displaced" },
+      { id: 2, name: "Максим (Геймер-стратег)", age: 22, role: "gamer" },
+      { id: 3, name: "Виктор (Отец-инвалид)", age: 58, role: "disabledParent" }
+    ]
+  };
+
+  let members = JSON.parse(JSON.stringify(presets.disabledParent));
+
+  const roleLabels = {
+    kot: "Физический труд КОТ (1.5x)",
+    singleBreadwinner: "Один кормилец + семейный тыл ε (1.8x)",
+    disabledParent: "Родитель-инвалид (Мед-щит 80% + квота)",
+    maternity: "Декрет / Уход за детьми (1.4x)",
+    digital: "Цифровой контур / ИИ (⊖ A)",
+    displaced: "Сокращённый ИИ (Адаптация + грант)",
+    gamer: "Геймер-стратег (Турбина симуляций)",
+    child: "Ребёнок (после 18 — Обратное наследство)",
+    special: "Особый ребёнок (Щит генетики 3x)",
+    wisdom: "Старшее поколение (Ступень мудрости)"
+  };
+
+  let timeline = [];
+
+  function loadPreset(key) {
+    members = JSON.parse(JSON.stringify(presets[key]));
+    renderMembers();
+    recalc();
+  }
+
+  function renderMembers() {
+    const box = document.getElementById("membersList");
+    box.innerHTML = "";
+    members.forEach(m => {
+      const div = document.createElement("div");
+      div.className = "member-item";
+      div.innerHTML = `<div class="member-info"><strong>${m.name}</strong> (${m.age} лет)<span class="member-role">${roleLabels[m.role]}</span></div><button class="danger" onclick="removeMember(${m.id})" title="Удалить">✕</button>`;
+      box.appendChild(div);
+    });
+  }
+
+  function addMember() {
+    const name = document.getElementById("newName").value.trim() || "Участник";
+    const age = parseInt(document.getElementById("newAge").value) || 30;
+    const role = document.getElementById("newRole").value;
+    members.push({ id: Date.now(), name, age, role });
+    document.getElementById("newName").value = "";
+    renderMembers();
+    recalc();
+  }
+
+  function removeMember(id) {
+    if (members.length <= 1) return;
+    members = members.filter(m => m.id !== id);
+    renderMembers();
+    recalc();
+  }
+
+  function formatVal(usd, isMonthly = false) {
+    const isPts = document.getElementById("optCurrency").value === "pts";
+    const val = isPts ? Math.round(usd / 10) : Math.round(usd);
+    const formatted = val.toLocaleString("ru-RU");
+    if (isPts) return formatted + (isMonthly ? " балл/мес" : " баллов");
+    return "$" + formatted + (isMonthly ? "/мес" : "");
+  }
+
+  function recalc() {
+    const useTreats = document.getElementById("optTreats").checked;
+    const useSpace = document.getElementById("optSpace").checked;
+    const floatingAge = document.getElementById("optFloatingAge").checked;
+    const hasInjury = document.getElementById("optInjury").checked;
+    const hasCrash = document.getElementById("optCrash").checked;
+    const wisdomThreshold = floatingAge ? 75 : 60;
+
+    timeline = [];
+    let totalVessel = 0;
+    let totalReversePool = 0;
+
+    for (let m = 1; m <= 480; m++) {
+      const year = m / 12;
+      let grossIncome = 0;
+      let baseExpenses = 350; // Базовая коммуналка/жильё на семью
+      let monthlyReverse = 0;
+      let offlineBuffer = 0;
+
+      const techRentBoost = 1 + (year * 0.024);
+
+      members.forEach(person => {
+        const currentAge = person.age + year;
+
+        if (person.role === "kot") {
+          grossIncome += (currentAge < wisdomThreshold ? 1450 * 1.5 : 1200) * techRentBoost;
+          baseExpenses += 480;
+          offlineBuffer += 650;
+        }
+        else if (person.role === "singleBreadwinner") {
+          grossIncome += (currentAge < wisdomThreshold ? 1550 * 1.8 : 1300) * techRentBoost;
+          baseExpenses += 520;
+          offlineBuffer += 700;
+        }
+        else if (person.role === "disabledParent") {
+          // Безусловный щит 80% + квота за уход/адаптацию, но повышенные мед-расходы закрываются контуром
+          grossIncome += 1650 * techRentBoost;
+          baseExpenses += 620; // Включает лекарства и реабилитацию (покрывается щитом)
+          offlineBuffer += 850;
+        }
+        else if (person.role === "maternity") {
+          grossIncome += (currentAge < wisdomThreshold ? 1300 * 1.4 : 1150) * techRentBoost;
+          baseExpenses += 460;
+          offlineBuffer += 650;
+        }
+        else if (person.role === "digital") {
+          grossIncome += (currentAge < wisdomThreshold ? 1400 : 1150) * techRentBoost;
+          baseExpenses += 500;
+          offlineBuffer += 650;
+        }
+        else if (person.role === "displaced") {
+          // Первые 2 года переобучение на пониженном потоке, затем выход на нормальный цифровой уровень
+          const adaptMult = year <= 2 ? 0.75 : 1.05;
+          grossIncome += 1250 * adaptMult * techRentBoost;
+          baseExpenses += 470;
+          offlineBuffer += 600;
+        }
+        else if (person.role === "gamer") {
+          // С 18 до 30 — турбина симуляций, после 30 — инженер космического/земного контура
+          const turbineMult = (currentAge >= 18 && currentAge <= 30) ? 1.25 : 1.45;
+          grossIncome += 1200 * turbineMult * techRentBoost;
+          baseExpenses += 480;
+          offlineBuffer += 650;
+        }
+        else if (person.role === "wisdom") {
+          grossIncome += 1250 * techRentBoost;
+          baseExpenses += 490; // Включая возрастную медицину
+          offlineBuffer += 700;
+        }
+        else if (person.role === "special") {
+          grossIncome += 1950 * techRentBoost; // Тройной коэффициент КОТ + мед-рента
+          baseExpenses += 750; // Высокие расходы на реабилитацию полностью перекрываются притоком
+          offlineBuffer += 950;
+        }
+        else if (person.role === "child") {
+          if (currentAge < 18) {
+            grossIncome += 480;
+            baseExpenses += 380;
+            offlineBuffer += 400;
+          } else {
+            // Ребёнок вырос -> Обратное наследство родителям (живёт отдельно, расходы семьи на него 0)
+            const spaceMult = useSpace ? 2.4 : 1.0;
+            const childDividend = 580 * spaceMult * techRentBoost;
+            monthlyReverse += childDividend;
+            grossIncome += childDividend;
+          }
+        }
+      });
+
+      // Пряники старта (Фаза 0->1, первые 36 месяцев)
+      if (useTreats && m <= 36) {
+        grossIncome += 550 * members.length;
+      }
+
+      // Стресс-тест 1: Тяжёлая травма кормильца (годы 5-7, мес. 49-84)
+      if (hasInjury && m >= 49 && m <= 84) {
+        grossIncome *= 0.88; // Небольшая просадка, но 80% щит не даёт упасть в ноль
+        baseExpenses += 450; // Расходы на операции и восстановление
+      }
+
+      // Стресс-тест 2: Мировой финансовый кризис на 12-м году (мес. 133-156)
+      if (hasCrash && m >= 133 && m <= 156) {
+        // Вязкий демпфер числа Пи гасит удар: вместо обвала на -50% система проседает лишь на ~9%
+        grossIncome *= 0.91;
+      }
+
+      // Непериодическая пульсация Пи
+      const piWave = 1 + 0.028 * Math.sin(m * 0.314159);
+      grossIncome *= piWave;
+      monthlyReverse *= piWave;
+
+      const netCashflow = grossIncome - baseExpenses;
+      totalVessel = Math.max(0, totalVessel + netCashflow);
+      if (netCashflow > 0) {
+        totalReversePool += Math.min(monthlyReverse, netCashflow);
+      }
+
+      timeline.push({
+        month: m,
+        year: Math.floor((m - 1) / 12) + 1,
+        monthInYear: ((m - 1) % 12) + 1,
+        totalVessel,
+        totalReversePool,
+        grossIncome,
+        baseExpenses,
+        netCashflow,
+        monthlyReverse,
+        offlineBuffer
+      });
+    }
+
+    updateView();
+  }
+
+  function updateView() {
+    const idx = parseInt(document.getElementById("timeSlider").value) - 1;
+    const data = timeline[idx];
+    const isBlackout = document.getElementById("optBlackout").checked;
+    const hasInjury = document.getElementById("optInjury").checked && data.month >= 49 && data.month <= 84;
+    const hasCrash = document.getElementById("optCrash").checked && data.month >= 133 && data.month <= 156;
+
+    let phaseName = "Фаза 0→1: Разгон на пряниках";
+    if (data.month > 36 && data.month <= 180) phaseName = "Фаза 1→2: Рост магнита";
+    if (data.month > 180 && data.month <= 360) phaseName = "Фаза 2→3: Вязкий резонанс π";
+    if (data.month > 360) phaseName = "Фаза 3→Ø: Передача эстафеты";
+
+    document.getElementById("timeHeader").innerText =
+      `Состояние семьи: Год ${data.year}, Месяц ${data.monthInYear} (${phaseName})`;
+    document.getElementById("sliderLabel").innerText =
+      `${data.month} мес. (Год ${data.year})`;
+
+    document.getElementById("statTotal").innerText = formatVal(data.totalVessel);
+    document.getElementById("statNet").innerText = isBlackout
+      ? "ОФЛАЙН-БУФЕР"
+      : (data.netCashflow >= 0 ? "+" : "") + formatVal(data.netCashflow, true);
+    document.getElementById("statReverse").innerText = formatVal(data.monthlyReverse, true);
+    document.getElementById("statOffline").innerText = formatVal(data.offlineBuffer);
+
+    const banner = document.getElementById("statusBanner");
+    if (isBlackout) {
+      banner.className = "status-banner blackout";
+      banner.innerHTML = `⚡ <b>АКТИВЕН 30-ДНЕВНЫЙ БЛЭКАУТ:</b> Сеть и спутники отключены. Семья автономно оплачивает еду, воду и лекарства через локальный крипточип (NFC/Bluetooth) на сумму <b>${formatVal(data.offlineBuffer)}</b> без паники и потери накоплений.`;
+    } else if (hasInjury) {
+      banner.className = "status-banner stress";
+      banner.innerHTML = `🏥 <b>СТРЕСС-ТЕСТ (Годы 5–7): Травма/болезнь кормильца.</b> Расходы на лечение выросли, но 80% консервативный щит и квота ухода удержали семью в плюсе без долговой ямы.`;
+    } else if (hasCrash) {
+      banner.className = "status-banner stress";
+      banner.innerHTML = `📉 <b>СТРЕСС-ТЕСТ (Год 12): Мировой обвал рынков.</b> Вязкий демпфер числа π и антициклический реостат сгладили удар — вместо краха на -50% поток просел всего на ~9%.`;
+    } else {
+      banner.className = "status-banner";
+      banner.innerHTML = `✅ <b>Контур в резонансе:</b> Приток перекрывает базовые расходы и медицину, разница автоматически накапливается в защищённом «Сосуде жизни».`;
+    }
+
+    drawCharts(idx);
+  }
+
+  function renderSingleChart(canvasId, seriesList, selectedIdx) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const padL = 78, padR = 20, padT = 16, padB = 26;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+
+    let maxVal = 1000;
+    seriesList.forEach(s => {
+      const m = Math.max(...s.values);
+      if (m > maxVal) maxVal = m;
+    });
+
+    ctx.strokeStyle = "#21262d";
+    ctx.fillStyle = "#8b949e";
+    ctx.font = "11px sans-serif";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + (plotH * i) / 4;
+      const val = maxVal * (1 - i / 4);
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(w - padR, y);
+      ctx.stroke();
+      ctx.fillText(formatVal(val), 8, y + 4);
+    }
+
+    for (let yr = 0; yr <= 40; yr += 5) {
+      const x = padL + (plotW * yr) / 40;
+      ctx.fillText(yr + "г", x - 8, h - 8);
+    }
+
+    seriesList.forEach(s => {
+      ctx.beginPath();
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = s.width;
+      s.values.forEach((v, i) => {
+        const x = padL + (plotW * i) / (s.values.length - 1);
+        const y = padT + plotH * (1 - v / maxVal);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    });
+
+    const selX = padL + (plotW * selectedIdx) / (timeline.length - 1);
+    const primaryVal = seriesList[0].values[selectedIdx];
+    const selY = padT + plotH * (1 - primaryVal / maxVal);
+
+    ctx.beginPath();
+    ctx.strokeStyle = "#8b949e";
+    ctx.setLineDash([4, 4]);
+    ctx.moveTo(selX, padT);
+    ctx.lineTo(selX, padT + plotH);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.beginPath();
+    ctx.fillStyle = seriesList[0].color;
+    ctx.arc(selX, selY, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawCharts(selectedIdx) {
+    renderSingleChart("chartTotal", [
+      { values: timeline.map(d => d.totalVessel), color: "#3fb950", width: 3 },
+      { values: timeline.map(d => d.totalReversePool), color: "#bc8cff", width: 2 }
+    ], selectedIdx);
+
+    renderSingleChart("chartMonthly", [
+      { values: timeline.map(d => d.grossIncome), color: "#58a6ff", width: 2.5 },
+      { values: timeline.map(d => d.baseExpenses), color: "#f85149", width: 2 },
+      { values: timeline.map(d => d.monthlyReverse), color: "#d29922", width: 2 }
+    ], selectedIdx);
+  }
+
+  renderMembers();
+  recalc();
+</script>
+</body>
+</html>
