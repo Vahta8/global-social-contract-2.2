@@ -1,6 +1,6 @@
 # Global Social Contract 2.2 (Engineering Blueprint)
 
-**[🇷🇺 Русская версия чертежа (README_RU.md)](./README_RU.md)** | **[🧠 Human Factor & Edge Cases (HUMAN_FACTOR.md)](./HUMAN_FACTOR_RU.md)**
+**[🇷🇺 Русская версия чертежа (README_RU.md)](./README_RU.md)** | **[🧠 Human Factor & Edge Cases (HUMAN_FACTOR.md)](./HUMAN_FACTOR.md)**
 
 > **An open-source engineering protocol for direct digital democracy, thermodynamic resource balance (80/20 shield), and anti-hype governance.**
 
