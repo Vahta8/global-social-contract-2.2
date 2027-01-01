@@ -7,7 +7,7 @@
 ---
 ![Интерактивный симулятор v2.4](https://vahta8.github.io/global-social-contract-2.2/24.jpg)
 ---
-**[Интерактивный симулятор v2.4 (`simulator_standalone.html`)](https://vahta8.github.io/global-social-contract-2.2/simulator/simulator_standalone.html)** — автономный файл (RU/EN, валюты, режимы расчёта, справка `[?]`) | **[Открыть онлайн в браузере](https://vahta8.github.io/global-social-contract-2.2/simulator/simulator_standalone.html)**
+**[💾 Download Offline `simulator_standalone.html` (Releases)](https://vahta8.github.io/global-social-contract-2.2/simulator/simulator_standalone.html)** — автономный файл (RU/EN, валюты, режимы расчёта, справка `[?]`) | **[🚀 Launch Interactive Simulator v2.4 Online](https://vahta8.github.io/global-social-contract-2.2/simulator/simulator_standalone.html)**
 
 ## 1. Core Idea & System Physics
 
