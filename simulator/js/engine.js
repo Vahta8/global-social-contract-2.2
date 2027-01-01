@@ -16,7 +16,13 @@ export function runSimulation(state) {
   } = state;
 
   const mode = CONFIG.calcModes[calcModeId] || CONFIG.calcModes.standard;
+  const cal = CONFIG.calibrationV26;
   const wisdomThreshold = toggles.floatingPension ? 75 : 60;
+
+  // Подсчёт количества детей в контуре для демографического ПИД-реостата
+  const totalChildrenCount = members.filter(
+    p => p.profileId === 'regular_child' || p.profileId === 'special_child'
+  ).length;
 
   const history = [];
   let totalVessel = 0;
@@ -25,9 +31,11 @@ export function runSimulation(state) {
   for (let m = 1; m <= CONFIG.totalMonths; m++) {
     const year = m / 12;
     let grossIncome = 0;
-    let baseExpenses = 350; // Базовая коммуналка/жильё на семью
+    let kotPhysicalOutput = 0; // Индекс реального сектора (КОТ) для норвежского клапана 3%
+    let baseExpenses = 350;    // Базовая коммуналка/жильё на семью
     let monthlyReverse = 0;
     let offlineBuffer = 0;
+    let adultChildIndex = 0;
 
     // Рост технологической ренты ИИ и автоматизации
     const techRentBoost = 1 + (year * 0.024);
@@ -37,19 +45,26 @@ export function runSimulation(state) {
       const role = person.profileId;
 
       if (role === 'worker_kot') {
-        grossIncome += (currentAge < wisdomThreshold ? 1450 * 1.5 : 1200) * techRentBoost;
+        const inc = (currentAge < wisdomThreshold ? 1450 * 1.5 : 1200) * techRentBoost;
+        grossIncome += inc;
+        kotPhysicalOutput += inc;
         baseExpenses += 480;
         offlineBuffer += 650;
       } else if (role === 'single_breadwinner') {
-        grossIncome += (currentAge < wisdomThreshold ? 1550 * 1.8 : 1300) * techRentBoost;
+        const inc = (currentAge < wisdomThreshold ? 1550 * 1.8 : 1300) * techRentBoost;
+        grossIncome += inc;
+        kotPhysicalOutput += inc;
         baseExpenses += 520;
         offlineBuffer += 700;
       } else if (role === 'disabled_parent') {
+        // Принцип «минимума зеркал»: автономная опора без бюрократических потерь
         grossIncome += 1650 * techRentBoost;
         baseExpenses += 620;
         offlineBuffer += 850;
       } else if (role === 'maternity_mom') {
-        grossIncome += (currentAge < wisdomThreshold ? 1300 * 1.4 : 1150) * techRentBoost;
+        const inc = (currentAge < wisdomThreshold ? 1300 * 1.4 : 1150) * techRentBoost;
+        grossIncome += inc;
+        kotPhysicalOutput += inc * 0.85; // Вклад в человеческий капитал КОТ
         baseExpenses += 460;
         offlineBuffer += 650;
       } else if (role === 'digital_specialist') {
@@ -58,7 +73,9 @@ export function runSimulation(state) {
         offlineBuffer += 650;
       } else if (role === 'laid_off_office') {
         const adaptMult = year <= 2 ? 0.75 : 1.05;
-        grossIncome += 1250 * adaptMult * techRentBoost;
+        const inc = 1250 * adaptMult * techRentBoost;
+        grossIncome += inc;
+        if (year > 2) kotPhysicalOutput += inc * 0.6; // Переход в КОТ после переобучения
         baseExpenses += 470;
         offlineBuffer += 600;
       } else if (role === 'gamer_strategist') {
@@ -71,6 +88,7 @@ export function runSimulation(state) {
         baseExpenses += 490;
         offlineBuffer += 700;
       } else if (role === 'special_child') {
+        // Прямой множитель 3x в источнике без лишних зеркал перераспределения
         grossIncome += 1950 * techRentBoost;
         baseExpenses += 750;
         offlineBuffer += 950;
@@ -80,24 +98,46 @@ export function runSimulation(state) {
           baseExpenses += 380;
           offlineBuffer += 400;
         } else {
-          // Ребёнок вырос -> Обратное наследство родителям
+          // МОДУЛЬ v2.6: Обратное наследство с кривой насыщения (против «ребёнка-банкомата»)
+          adultChildIndex += 1;
           const spaceMult = toggles.spaceContour ? mode.spaceMultiplier : 1.0;
-          const childDividend = 580 * spaceMult * techRentBoost;
+          const rawProduct = 580 * spaceMult * techRentBoost;
+
+          // Логарифмическое насыщение выше медианы КОТ: выжимать сверхприбыль невыгодно
+          const ratio = rawProduct / cal.medianKotBase;
+          const saturatedProduct = ratio <= 1
+            ? rawProduct
+            : cal.medianKotBase * (1 + 0.35 * Math.log(ratio));
+
+          // Демографический ПИД-реостат: оптимум на 2-3 детей, плавный хвост Пи дальше
+          const orderWeight = adultChildIndex <= 3 ? 1.0 : 0.72;
+          const birthLockedFactor = totalChildrenCount >= 2 ? 1.08 : 0.95;
+
+          // Сплит воспитания 85% объективный учёт ухода (КОТ) + 15% квота благодарности
+          const effectiveSplit = cal.careTrackingSplit + cal.gratitudeQuotaSplit;
+          const childDividend = saturatedProduct * orderWeight * birthLockedFactor * effectiveSplit;
+
           monthlyReverse += childDividend;
           grossIncome += childDividend;
         }
       }
     });
 
-    // Пряники старта (Фаза 0->1, первые 36 месяцев)
+    // МОДУЛЬ v2.5: Пряники старта (Фаза 0->1, первые 36 мес.) + Норвежский антиинфляционный клапан 3%
     if (toggles.startupTreats && m <= 36) {
-      grossIncome += 550 * members.length;
+      const rawTreats = 550 * members.length;
+      // Если реальный сектор (КОТ) в семье есть — клапан пропускает полный импульс;
+      // если физического покрытия нет — реостат прикручивает впрыск от инфляционного перегрева
+      const kotAnchor = Math.max(kotPhysicalOutput, 1200 * members.length);
+      const norwegianValveLimit = kotAnchor * (0.35 + cal.norwegianInjectionCap * 12);
+      grossIncome += Math.min(rawTreats, norwegianValveLimit);
     }
 
     // Учёт системного трения выбранного режима подсчёта
     grossIncome *= (1 - mode.frictionLoss);
 
     // Стресс-тест 1: Тяжёлая травма кормильца (годы 5-7, мес. 49-84)
+    // Принцип «минимума зеркал»: личный 80% Сосуд жизни не обнуляется при травме
     if (toggles.stressInjury && m >= 49 && m <= 84) {
       grossIncome *= 0.88;
       baseExpenses += 450;
@@ -120,11 +160,17 @@ export function runSimulation(state) {
       totalReversePool += Math.min(monthlyReverse, netCashFlow);
     }
 
+    // Разделение резерва на Щит 80% и Венчурный контур 20% (исправляет выгрузку CSV)
+    const shieldCapital = totalVessel * mode.shieldRatio;
+    const ventureCapital = totalVessel * mode.ventureRatio;
+
     history.push({
       month: m,
       year: Math.floor((m - 1) / 12) + 1,
       monthInYear: ((m - 1) % 12) + 1,
       totalVessel: Math.round(totalVessel),
+      shieldCapital: Math.round(shieldCapital),
+      ventureCapital: Math.round(ventureCapital),
       cumulativeInheritance: Math.round(totalReversePool),
       grossIncome: Math.round(grossIncome),
       reverseInheritanceFlow: Math.round(monthlyReverse),
