@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Social Contract 2.4 — Modular Simulator</title>
+  <style>
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --green: #10b981;
+  --amber: #f59e0b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 20px;
+}
+
+.app-container { max-width: 1320px; margin: 0 auto; }
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.top-bar h1 { font-size: 1.4rem; }
+.subtitle { color: var(--muted); font-size: 0.9rem; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.toolbar label { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); }
+select, input[type="number"] {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.presets-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 16px 0;
+  font-size: 0.9rem;
+}
+.presets-bar button, .secondary-btn {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.presets-bar button:hover, .secondary-btn:hover { border-color: var(--accent); }
+.secondary-btn.active { border-color: var(--amber); color: var(--amber); }
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+}
+@media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.card h2 { font-size: 1.05rem; margin-bottom: 12px; }
+.card h3 { font-size: 0.95rem; margin-bottom: 10px; color: var(--muted); }
+
+.member-row { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
+.age-input { width: 58px; text-align: center; }
+.profile-select { flex: 1; min-width: 0; }
+
+.help-btn {
+  background: #334155;
+  color: var(--accent);
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.del-btn {
+  background: transparent;
+  color: #ef4444;
+  border: 1px solid #ef4444;
+  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 10px;
+  background: var(--accent);
+  color: #0f172a;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+
+.results-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.action-buttons { display: flex; gap: 8px; }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.metric-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+.metric-label { display: block; font-size: 0.8rem; color: var(--muted); }
+.metric-val { font-size: 1.35rem; color: var(--accent); }
+
+.chart-box canvas { width: 100%; height: 220px; display: block; }
+
+.slider-labels { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; }
+input[type="range"] { width: 100%; cursor: pointer; }
+
+.status-banner {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.status-banner.stable { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--green); color: var(--green); }
+.status-banner.warning { background: rgba(245, 158, 11, 0.15); border: 1px solid var(--amber); color: var(--amber); }
+
+/* Модальное окно справки */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+.modal.open { display: flex; }
+.modal-content {
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  max-width: 520px;
+  width: 100%;
+  padding: 20px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.modal-content h3 { margin-bottom: 10px; color: var(--accent); }
+.example-box {
+  margin-top: 12px;
+  padding: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.chart-header h3 { margin-bottom: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.legend .dot.dashed { background: transparent; border: 2px dashed #f59e0b; border-radius: 2px; width: 12px; height: 0; }
+
+.status-banner.blackout {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+</style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Верхняя панель управления: Язык, Валюта, Режим подсчёта -->
+    <header class="top-bar">
+      <div>
+        <h1 data-i18n="title">Глобальный Социальный Контракт 2.4</h1>
+        <p class="subtitle" data-i18n="subtitle"></p>
+      </div>
+      <div class="toolbar">
+        <label>
+          <span data-i18n="ui.lang_label">Язык</span>:
+          <select id="select-lang">
+            <option value="ru">RU (Русский)</option>
+            <option value="en">EN (English)</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="ui.curr_label">Валюта</span>:
+          <select id="select-currency">
+            <option value="USD">USD ($)</option>
+            <option value="POINTS">Баллы (⚡)</option>
+            <option value="RUB">RUB (₽)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="CNY">CNY (¥)</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="ui.mode_label">Система подсчёта</span>:
+          <select id="select-mode">
+            <option value="standard" data-i18n="ui.mode_standard">Стандарт (80/20)</option>
+            <option value="strict" data-i18n="ui.mode_strict">Стресс-экономика (85/15)</option>
+            <option value="accelerated" data-i18n="ui.mode_accelerated">Вязкое скольжение (70/30)</option>
+          </select>
+          <button type="button" class="help-btn" data-help="calc_mode">?</button>
+        </label>
+      </div>
+    </header>
+
+    <!-- Готовые сценарии -->
+    <section class="presets-bar">
+      <span data-i18n="ui.presets_title">Готовые жизненные сценарии:</span>
+      <button type="button" data-preset="special_family" data-i18n="ui.preset_special"></button>
+      <button type="button" data-preset="disabled_mortgage" data-i18n="ui.preset_disabled"></button>
+      <button type="button" data-preset="single_mom_grandma" data-i18n="ui.preset_mom"></button>
+      <button type="button" data-preset="office_and_gamer" data-i18n="ui.preset_office"></button>
+    </section>
+
+    <!-- Основная сетка: Левая колонка (Настройки) + Правая колонка (Графики) -->
+    <main class="main-grid">
+      <aside class="controls-panel">
+        <div class="card">
+          <h2 data-i18n="ui.sec_family">1. Состав семьи</h2>
+          <div id="members-list"></div>
+          <button type="button" id="btn-add-member" class="primary-btn" data-i18n="ui.btn_add_member"></button>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="ui.sec_controls">2. Регуляторы и потрясения</h2>
+          <div class="toggle-row">
+            <label><input type="checkbox" data-toggle="startupTreats" checked> <span data-i18n="ui.tog_treats"></span></label>
+            <button type="button" class="help-btn" data-help="startupTreats">?</button>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" data-toggle="spaceContour" checked> <span data-i18n="ui.tog_space"></span></label>
+            <button type="button" class="help-btn" data-help="spaceContour">?</button>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" data-toggle="floatingPension" checked> <span data-i18n="ui.tog_pension"></span></label>
+            <button type="button" class="help-btn" data-help="floatingPension">?</button>
+          </div>
+          <hr>
+          <div class="toggle-row">
+            <label><input type="checkbox" data-toggle="stressInjury"> <span data-i18n="ui.tog_injury"></span></label>
+            <button type="button" class="help-btn" data-help="stressInjury">?</button>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" data-toggle="stressCrisis"> <span data-i18n="ui.tog_crisis"></span></label>
+            <button type="button" class="help-btn" data-help="stressCrisis">?</button>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" data-toggle="stressBlackout"> <span data-i18n="ui.tog_blackout"></span></label>
+            <button type="button" class="help-btn" data-help="stressBlackout">?</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="results-panel">
+        <div class="results-header">
+          <h2 id="time-header">Состояние семьи: Год 15, Месяц 1</h2>
+          <div class="action-buttons">
+            <button type="button" id="btn-pin-baseline" class="secondary-btn" data-i18n="ui.btn_pin"></button>
+            <button type="button" id="btn-export-csv" class="secondary-btn" data-i18n="ui.btn_csv"></button>
+          </div>
+        </div>
+
+        <!-- 4 карточки метрик -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label" data-i18n="ui.m_vessel"></span>
+            <strong id="metric-vessel" class="metric-val">$0</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label" data-i18n="ui.m_net"></span>
+            <strong id="metric-net" class="metric-val">$0/мес</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label" data-i18n="ui.m_inheritance"></span>
+            <strong id="metric-inheritance" class="metric-val">$0/мес</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label" data-i18n="ui.m_chip"></span>
+            <strong id="metric-chip" class="metric-val">$0</strong>
+          </div>
+        </div>
+
+        <!-- График А с легендой -->
+        <div class="card chart-box">
+          <div class="chart-header">
+            <h3 data-i18n="ui.chart_a_title"></h3>
+            <div class="legend">
+              <span><i class="dot" style="background:#38bdf8"></i><span data-i18n="ui.leg_vessel"></span></span>
+              <span><i class="dot" style="background:#a855f7"></i><span data-i18n="ui.leg_inheritance"></span></span>
+              <span><i class="dot dashed" style="border-color:#f59e0b"></i><span data-i18n="ui.leg_baseline"></span></span>
+            </div>
+          </div>
+          <canvas id="chart-capital"></canvas>
+        </div>
+
+        <!-- График Б с легендой -->
+        <div class="card chart-box">
+          <div class="chart-header">
+            <h3 data-i18n="ui.chart_b_title"></h3>
+            <div class="legend">
+              <span><i class="dot" style="background:#10b981"></i><span data-i18n="ui.leg_inflow"></span></span>
+              <span><i class="dot" style="background:#ef4444"></i><span data-i18n="ui.leg_expense"></span></span>
+              <span><i class="dot" style="background:#a855f7"></i><span data-i18n="ui.leg_rev_flow"></span></span>
+            </div>
+          </div>
+          <canvas id="chart-cashflow"></canvas>
+        </div>
+
+        <!-- Ползунок времени с переводом краёв -->
+        <div class="card slider-box">
+          <div class="slider-labels">
+            <span data-i18n="ui.slider_start">0 мес.</span>
+            <strong id="slider-label">180 мес.</strong>
+            <span data-i18n="ui.slider_end">480 мес. (40 лет)</span>
+          </div>
+          <input type="range" id="month-slider" min="1" max="480" value="180">
+        </div>
+
+        <!-- Статусная плашка -->
+        <div id="status-banner" class="status-banner stable"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Модальное окно с пояснительной запиской и примером -->
+  <div id="help-modal" class="modal">
+    <div class="modal-content">
+      <button type="button" id="help-close" class="modal-close">×</button>
+      <h3 id="help-title"></h3>
+      <p id="help-desc"></p>
+      <div class="example-box">
+        <p id="help-example"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+window.onerror = function(msg, url, line, col) {
+  const banner = document.getElementById('status-banner');
+  if (banner) {
+    banner.style.display = 'block';
+    banner.style.background = '#7f1d1d';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'Ошибка скрипта (строка ' + line + '): ' + msg;
+  }
+};
+
+// === js/config.js ===
+const CONFIG = {
+  totalMonths: 480, // Горизонт 40 лет
+  defaultMonth: 180, // Точка старта ползунка (15 лет)
+
+  // Валюты отображения и курсы относительно 1 USD
+  currencies: {
+    USD: { symbol: "$", rate: 1, labelKey: "curr_usd" },
+    POINTS: { symbol: "⚡", rate: 10, labelKey: "curr_points" }, // Баллы контура
+    RUB: { symbol: "₽", rate: 95, labelKey: "curr_rub" },
+    EUR: { symbol: "€", rate: 0.92, labelKey: "curr_eur" },
+    CNY: { symbol: "¥", rate: 7.2, labelKey: "curr_cny" }
+  },
+
+  // Системы подсчёта (режимы жёсткости модели)
+  calcModes: {
+    standard: {
+      id: "standard",
+      shieldRatio: 0.80,      // Консервативный щит 80%
+      ventureRatio: 0.20,     // Венчурный контур 20%
+      frictionLoss: 0.05,     // Базовое трение системы
+      spaceMultiplier: 2.4    // Космический контур x2.4
+    },
+    strict: {
+      id: "strict",
+      shieldRatio: 0.85,
+      ventureRatio: 0.15,
+      frictionLoss: 0.15,     // Повышенное трение / стресс-экономика
+      spaceMultiplier: 1.6
+    },
+    accelerated: {
+      id: "accelerated",
+      shieldRatio: 0.70,
+      ventureRatio: 0.30,
+      frictionLoss: 0.02,     // Низкое трение (вязкое скольжение)
+      spaceMultiplier: 3.0
+    }
+  },
+
+  // Базовые параметры регуляторов и потрясений
+  events: {
+    startupTreats: { startMonth: 1, endMonth: 36, bonusRate: 0.25 },
+    injuryStress: { startMonth: 60, endMonth: 84, incomeDrop: 0.60, medCostAdd: 800 },
+    globalCrisis: { startMonth: 144, endMonth: 168, marketDrop: 0.35 },
+    blackout30d: { triggerMonth: 200, offlineBufferDays: 30 }
+  }
+};
+
+// === js/profiles.js ===
+const PROFILES = [
+  {
+    id: "worker_kot",
+    icon: "🛠️",
+    baseIncome: 1800,
+    baseExpense: 900,
+    medExpense: 100,
+    multiplier: 1.5, // КОТ 1.5x
+    isChild: false
+  },
+  {
+    id: "single_breadwinner",
+    icon: "🏠",
+    baseIncome: 2200,
+    baseExpense: 1300,
+    medExpense: 150,
+    multiplier: 1.8, // Один кормилец + тыл семьи ε 1.8x
+    isChild: false
+  },
+  {
+    id: "disabled_parent",
+    icon: "♿",
+    baseIncome: 600,
+    baseExpense: 950,
+    medExpense: 700, // Покрывается Мед-щитом 80%
+    medShieldCoverage: 0.80,
+    multiplier: 1.2,
+    isChild: false
+  },
+  {
+    id: "maternity_mom",
+    icon: "🤱",
+    baseIncome: 900,
+    baseExpense: 1000,
+    medExpense: 200,
+    multiplier: 1.4, // Мама в декрете 1.4x
+    isChild: false
+  },
+  {
+    id: "digital_specialist",
+    icon: "💻",
+    baseIncome: 2800,
+    baseExpense: 1200,
+    medExpense: 100,
+    multiplier: 1.3, // ИИ-аудит
+    isChild: false
+  },
+  {
+    id: "laid_off_office",
+    icon: "📉",
+    baseIncome: 400, // На этапе переобучения
+    baseExpense: 950,
+    medExpense: 100,
+    multiplier: 1.0,
+    retrainingMonths: 12,
+    isChild: false
+  },
+  {
+    id: "gamer_strategist",
+    icon: "🎮",
+    baseIncome: 1100,
+    baseExpense: 750,
+    medExpense: 50,
+    multiplier: 1.25, // Турбина симуляций
+    isChild: false
+  },
+  {
+    id: "regular_child",
+    icon: "🎒",
+    baseIncome: 0,
+    baseExpense: 450,
+    medExpense: 80,
+    multiplier: 1.0,
+    isChild: true,
+    adultAgeMonth: 120 // Через 10 лет (в 18 лет) переключается на поток «Обратного наследства»
+  },
+  {
+    id: "special_child",
+    icon: "🧩",
+    baseIncome: 0,
+    baseExpense: 600,
+    medExpense: 900,
+    multiplier: 3.0, // Щит 3x
+    medShieldCoverage: 0.90,
+    isChild: true
+  },
+  {
+    id: "pensioner_wisdom",
+    icon: "🧓",
+    baseIncome: 750,
+    baseExpense: 700,
+    medExpense: 300,
+    multiplier: 1.3, // Ступень мудрости / наставник
+    isChild: false
+  }
+];
+
+// Готовые жизненные сценарии (пресеты)
+const PRESETS = {
+  special_family: [
+    { profileId: "worker_kot", age: 36 },
+    { profileId: "maternity_mom", age: 34 },
+    { profileId: "special_child", age: 7 }
+  ],
+  disabled_mortgage: [
+    { profileId: "disabled_parent", age: 40 },
+    { profileId: "single_breadwinner", age: 38 },
+    { profileId: "regular_child", age: 10 }
+  ],
+  single_mom_grandma: [
+    { profileId: "maternity_mom", age: 29 },
+    { profileId: "pensioner_wisdom", age: 66 },
+    { profileId: "regular_child", age: 4 }
+  ],
+  office_and_gamer: [
+    { profileId: "laid_off_office", age: 42 },
+    { profileId: "gamer_strategist", age: 21 }
+  ]
+};
+
+// === js/i18n/ru.js ===
+const ru = {
+  title: "Глобальный Социальный Контракт 2.4 — Реалистичный Симулятор Семьи",
+  subtitle: "Модульный симулятор: роли КОТ/ТОК, мед-щит 80/20, стресс-тесты и офлайн-буфер",
+  ui: {
+	slider_start: "0 мес.",
+    slider_end: "480 мес. (40 лет)",
+    leg_vessel: "Сосуд жизни (80/20)",
+    leg_inheritance: "Обратное наследство",
+    leg_baseline: "Базовый сценарий (Было)",
+    leg_inflow: "Валовый приток",
+    leg_expense: "Расходы и медицина",
+    leg_rev_flow: "Поток от детей",
+    phase_1: "Фаза 0→1: Разгон на пряниках",
+    phase_2: "Фаза 1→2: Рост магнита",
+    phase_3: "Фаза 2→3: Вязкий резонанс π",
+    phase_4: "Фаза 3→Ø: Передача эстафеты",
+    offline_mode_badge: "ОФЛАЙН-БУФЕР",
+    status_blackout: "⚡ АКТИВЕН 30-ДНЕВНЫЙ БЛЭКАУТ: Сеть отключена. Семья автономно оплачивает еду и лекарства через локальный крипточип (NFC/Bluetooth) из резерва",
+    status_injury: "🏥 СТРЕСС-ТЕСТ (Годы 5–7): Травма кормильца. Расходы на лечение выросли, но 80% консервативный щит удержал семью в плюсе без долговой ямы.",
+    status_crisis: "📉 СТРЕСС-ТЕСТ (Год 12): Мировой обвал рынков. Вязкий демпфер числа π сгладил удар — вместо краха на -50% поток просел лишь на ~9%.",
+    lang_label: "Язык",
+    curr_label: "Валюта",
+    mode_label: "Система подсчёта",
+    mode_standard: "Стандарт (80/20)",
+    mode_strict: "Стресс-экономика (85/15)",
+    mode_accelerated: "Вязкое скольжение (70/30)",
+    presets_title: "Готовые жизненные сценарии:",
+    preset_special: "👨‍👩‍👧‍👦 Семья с особым ребёнком",
+    preset_disabled: "♿ Родитель-инвалид + ипотека",
+    preset_mom: "👩‍👦 Одинокая мама + бабушка",
+    preset_office: "🤖 Сокращённый офисник + геймер",
+    sec_family: "1. Состав семьи (Реальные профили)",
+    btn_add_member: "+ Добавить человека в контур",
+    sec_controls: "2. Регуляторы и жизненные потрясения",
+    tog_treats: "🍬 Пряники старта (Фаза 0→1, годы 1–3)",
+    tog_space: "🚀 Космический контур (х2.4 от выросших детей)",
+    tog_pension: "🧬 Плавающий порог старости (сдвиг до 75 лет)",
+    tog_injury: "🏥 Стресс: Травма кормильца (5–7 годы)",
+    tog_crisis: "📉 Стресс: Мировой кризис (12 год)",
+    tog_blackout: "⚡ Стресс: 30-дневный блэкаут",
+    family_state: "Состояние семьи",
+    year: "Год",
+    month: "Месяц",
+    per_month: "/мес",
+    months_short: "мес.",
+    m_vessel: "Накоплено в «Сосуде жизни»",
+    m_net: "Чистый поток (после расходов)",
+    m_inheritance: "Поток «Обратного наследства»",
+    m_chip: "30-дн. офлайн-буфер (на чипе)",
+    chart_a_title: "График А: Накопительный капитал «Сосуда жизни»",
+    chart_b_title: "График Б: Валовый приток vs Обязательные расходы",
+    btn_pin: "📌 Закрепить для сравнения (Было / Стало)",
+    btn_csv: "📥 Скачать расчёт (CSV)",
+    status_stable: "Контур стабилен: 80% консервативный щит перекрывает базовые расходы семьи.",
+    status_warning: "Внимание: высокая нагрузка на контур — проверьте резервы или включите демпферы."
+  },
+  profiles: {
+    worker_kot: "Рабочий физического труда КОТ (1.5x)",
+    single_breadwinner: "Один кормилец + супруг(а) в тылу (ε 1.8x)",
+    disabled_parent: "Родитель-инвалид (Мед-щит 80% + КОТ)",
+    maternity_mom: "Мама в декрете / уход за малышами (1.4x)",
+    digital_specialist: "Цифровой специалист / ИИ-аудит (⊖ A)",
+    laid_off_office: "Сокращённый ИИ офисный работник",
+    gamer_strategist: "Молодой геймер-стратег (турбина)",
+    regular_child: "Обычный ребёнок (после 18 — поток)",
+    special_child: "Особый ребёнок с инвалидностью (Щит 3x)",
+    pensioner_wisdom: "Пенсионер / Ступень мудрости"
+  },
+  notes: {
+	profile_disabled_parent: {
+      title: "Профиль: Родитель-инвалид (Мед-щит 80% + КОТ)",
+      desc: "Безусловная защита базовых потребностей и медикаментов за счёт общего щита плюс квота за посильный труд и домашний вклад.",
+      example: "Пример: Расходы на лекарства и реабилитацию закрываются контуром, а семья не проваливается в нищету."
+    },
+    profile_maternity_mom: {
+      title: "Профиль: Мама в декрете / уход за детьми (1.4x)",
+      desc: "Воспитание детей приравнено к стратегическому труду (КОТ) с коэффициентом 1.4x без потери стажа и личного капитала.",
+      example: "Пример: Базовый поток $1,300 × 1.4 = $1,820/мес плюс защита на время декрета."
+    },
+    profile_digital_specialist: {
+      title: "Профиль: Цифровой специалист / ИИ-аудит (⊖ A)",
+      desc: "Инженеры, программисты и аналитики, зарабатывающие баллы на аудите открытых алгоритмов и проверке данных.",
+      example: "Пример: Стабильный цифровой поток $1,400/мес с плавным ростом за счёт технологической ренты."
+    },
+    profile_laid_off_office: {
+      title: "Профиль: Сокращённый ИИ офисный работник",
+      desc: "Переходный буфер на время переобучения: первые 2 года действует адаптационный коэффициент 0.75x, после чего участник выходит на уровень 1.05x.",
+      example: "Пример: Человек не остаётся на улице после автоматизации профессии, а спокойно осваивает новую роль."
+    },
+    profile_gamer_strategist: {
+      title: "Профиль: Молодой геймер-стратег (Турбина симуляций)",
+      desc: "Азарт и навыки в сложных симуляторах направляются на стресс-тестирование инженерных и экономических моделей (1.25x до 30 лет, затем 1.45x).",
+      example: "Пример: В 22 года игрок получает $1,500/мес за прогон кризисных сценариев, а после 30 переходит в инженеры контура."
+    },
+    profile_regular_child: {
+      title: "Профиль: Обычный ребёнок (после 18 — Обратное наследство)",
+      desc: "До 18 лет получает базовый детский пакет защиты. В 18 лет переключается на самостоятельный счёт и начинает отчислять дивиденд родителям.",
+      example: "Пример: После 18 лет выросший ребёнок переводит $580/мес (или $1,392/мес в Космическом контуре) тем, кто его вырастил."
+    },
+    profile_pensioner_wisdom: {
+      title: "Профиль: Пенсионер / Ступень мудрости",
+      desc: "Освобождение от обязательной нормы выработки, усиленный биометрический купол от мошенников и дивиденды за наставничество.",
+      example: "Пример: Гарантированный приток $1,250/мес с индексацией на техно-ренту полностью перекрывает быт и возрастную медицину."
+    },  
+    calc_mode: {
+      title: "Системы подсчёта (Режимы демпфирования)",
+      desc: "Определяет пропорцию распределения профицита между 80% консервативным щитом и 20% венчурным контуром, а также уровень системного трения.",
+      example: "Пример: В режиме «Стресс-экономика» 85% уходит в защитный щит, а потери на трение растут с 5% до 15%, проверяя запас прочности семьи."
+    },
+    startupTreats: {
+      title: "Пряники старта (Фаза 0→1)",
+      desc: "Венчурная субсидия на первые 36 месяцев, которая гасит высокое трение входа и помогает семье быстрее накопить базовую подушку.",
+      example: "Пример: При семейном притоке $2,000/мес в первые 3 года система добавляет +25% ($500/мес) стартового бонуса."
+    },
+    spaceContour: {
+      title: "Космический контур и Обратное наследство",
+      desc: "После 18 лет выросшие дети отчисляют микро-дивиденд тем, кто их вырастил. Занятость в высокотехнологичных и орбитальных проектах умножает поток на 2.4x.",
+      example: "Пример: Вместо базовых $220/мес выросший инженер приносит родителям $528/мес напрямую на их личный счёт."
+    },
+    floatingPension: {
+      title: "Плавающий порог старости (Ступень мудрости)",
+      desc: "Сдвигает обязательную норму выработки к 75 годам по мере роста активного долголетия, сохраняя безусловную защиту базовых расходов.",
+      example: "Пример: До 75 лет участник сохраняет полный рабочий множитель, а после переходит в режим наставника с гарантированным минимумом."
+    },
+    stressInjury: {
+      title: "Стресс-тест: Травма или болезнь кормильца",
+      desc: "С 5-го по 7-й год (мес. 60–84) доход первого взрослого падает на 60%, но Мед-щит автоматически берёт на себя 75% экстренных затрат на лечение.",
+      example: "Пример: Из $800/мес дополнительных мед-расходов семья оплачивает только $200/мес, а просадку дохода компенсирует 80% щит."
+    },
+    stressCrisis: {
+      title: "Стресс-тест: Мировой кризис (12-й год)",
+      desc: "На 144-м месяце венчурный контур проседает на 35%, но консервативный 80% щит в твёрдых активах теряет всего 2% благодаря вязкому демпферу.",
+      example: "Пример: Если в «Сосуде жизни» было $100,000 ($80k в щите и $20k в венчуре), потеря составит всего ~$8,600 вместо обвала вдвое."
+    },
+    stressBlackout: {
+      title: "Стресс-тест: 30-дневный блэкаут",
+      desc: "Имитация полного отключения связи и банковских сетей на 200-м месяце. Включается аппаратный 30-дневный офлайн-буфер на локальном чипе (NFC/Bluetooth).",
+      example: "Пример: Семья автономно оплачивает еду и лекарства в пределах месячной нормы расходов из заранее зарезервированного чип-буфера."
+    },
+    profile_worker_kot: {
+      title: "Профиль: Рабочий физического труда (КОТ)",
+      desc: "Заземление на реальный физический объект (строительство, ремонт, энергетика, сельское хозяйство) даёт повышающий коэффициент 1.5x.",
+      example: "Пример: Базовая ставка $1,800 × 1.5 = $2,700/мес валового притока в контур семьи."
+    },
+    profile_single_breadwinner: {
+      title: "Профиль: Один кормилец + тыл семьи (ε 1.8x)",
+      desc: "Признание домашнего труда и воспитания детей: один работающий супруг получает коэффициент 1.8x, возвращая экономику «одного кормильца».",
+      example: "Пример: Ставка $2,200 × 1.8 = $3,960/мес, что позволяет одному родителю спокойно заниматься домом и детьми."
+    },
+    profile_special_child: {
+      title: "Профиль: Особый ребёнок с инвалидностью (Щит 3x)",
+      desc: "Тройной страховой купол (3x) и 90% покрытие медицинских расходов за счёт общего фонда.",
+      example: "Пример: Из $900/мес на реабилитацию и лекарства семья платит только $90/мес, остальное закрывает Мед-щит."
+    }
+  }
+};
+
+// === js/i18n/en.js ===
+const en = {
+  title: "Global Social Contract 2.4 — Realistic Family Simulator",
+  subtitle: "Modular Simulator: Physical/Digital Roles, 80/20 Shield, Stress Tests & Offline Buffer",
+  ui: {
+	slider_start: "0 mo.",
+    slider_end: "480 mo. (40 yrs)",
+    leg_vessel: "Vessel of Life (80/20)",
+    leg_inheritance: "Reverse Inheritance",
+    leg_baseline: "Baseline (Pinned)",
+    leg_inflow: "Gross Inflow",
+    leg_expense: "Expenses & Meds",
+    leg_rev_flow: "Dividend from Kids",
+    phase_1: "Phase 0→1: Startup Treats Boost",
+    phase_2: "Phase 1→2: Economic Magnet Growth",
+    phase_3: "Phase 2→3: Viscous π Resonance",
+    phase_4: "Phase 3→Ø: Relay Handover",
+    offline_mode_badge: "OFFLINE BUFFER",
+    status_blackout: "⚡ 30-DAY BLACKOUT ACTIVE: Grid disconnected. Family autonomously pays for food and medicine via local crypto-chip (NFC/Bluetooth) from reserve",
+    status_injury: "🏥 STRESS TEST (Years 5–7): Breadwinner injury. Medical costs spiked, but the 80% conservative shield kept the family solvent without debt.",
+    status_crisis: "📉 STRESS TEST (Year 12): Global market crash. Viscous π damping absorbed the shock — instead of a -50% wipeout, inflow dipped only ~9%.",
+    lang_label: "Language",
+    curr_label: "Currency",
+    mode_label: "Calculation Mode",
+    mode_standard: "Standard (80/20)",
+    mode_strict: "Stress Economy (85/15)",
+    mode_accelerated: "Viscous Glide (70/30)",
+    presets_title: "Life Scenarios:",
+    preset_special: "👨‍👩‍👧‍👦 Family with Special Needs Child",
+    preset_disabled: "♿ Disabled Parent + Mortgage",
+    preset_mom: "👩‍👦 Single Mom + Grandma",
+    preset_office: "🤖 Laid-off Worker + Gamer",
+    sec_family: "1. Family Composition (Real Profiles)",
+    btn_add_member: "+ Add Person to Contour",
+    sec_controls: "2. Regulators & Life Shocks",
+    tog_treats: "🍬 Startup Treats (Phase 0→1, Years 1–3)",
+    tog_space: "🚀 Space Contour (2.4x from Grown Kids)",
+    tog_pension: "🧬 Floating Wisdom Tier (Shift to 75 yrs)",
+    tog_injury: "🏥 Stress: Breadwinner Injury (Years 5–7)",
+    tog_crisis: "📉 Stress: Global Market Crash (Year 12)",
+    tog_blackout: "⚡ Stress: 30-Day Grid Blackout",
+    family_state: "Family Status",
+    year: "Year",
+    month: "Month",
+    per_month: "/mo",
+    months_short: "mo.",
+    m_vessel: "Accumulated in Vessel of Life",
+    m_net: "Net Cash Flow (After Expenses)",
+    m_inheritance: "Reverse Inheritance Flow",
+    m_chip: "30-Day Offline Chip Buffer",
+    chart_a_title: "Chart A: Cumulative Capital in Vessel of Life",
+    chart_b_title: "Chart B: Gross Inflow vs Mandatory Expenses",
+    btn_pin: "📌 Pin Baseline (Compare Before / After)",
+    btn_csv: "📥 Export Table (CSV)",
+    status_stable: "Contour Stable: 80% conservative shield covers basic family expenses.",
+    status_warning: "Warning: High load on contour — check reserves or enable dampers."
+  },
+  profiles: {
+    worker_kot: "Physical Labor Worker (1.5x)",
+    single_breadwinner: "Single Breadwinner + Home Support (ε 1.8x)",
+    disabled_parent: "Disabled Parent (80% Med-Shield)",
+    maternity_mom: "Maternity / Childcare Mom (1.4x)",
+    digital_specialist: "Digital Specialist / AI Audit (⊖ A)",
+    laid_off_office: "AI-Displaced Office Worker (Retraining)",
+    gamer_strategist: "Young Gamer-Strategist (Sim Turbine)",
+    regular_child: "Regular Child / Student (Flow after 18)",
+    special_child: "Special Needs Child (3x Shield)",
+    pensioner_wisdom: "Retiree / Wisdom Tier Mentor"
+  },
+  notes: {
+	profile_worker_kot: {
+      title: "Profile: Physical Labor Worker (1.5x)",
+      desc: "Grounding in real-world infrastructure (construction, repair, energy, farming) grants a 1.5x output multiplier.",
+      example: "Example: Base rate $1,450 × 1.5 = $2,175/mo gross inflow plus tech-rent indexing."
+    },
+    profile_single_breadwinner: {
+      title: "Profile: Single Breadwinner + Home Support (ε 1.8x)",
+      desc: "Recognizes unpaid domestic care and child-rearing: one working spouse receives a 1.8x multiplier.",
+      example: "Example: $1,550 × 1.8 = $2,790/mo, enabling a sustainable single-income family model."
+    },
+    profile_disabled_parent: {
+      title: "Profile: Disabled Parent (80% Med-Shield)",
+      desc: "Unconditional protection for basic living and medical needs backed by the conservative shield plus care quota.",
+      example: "Example: Medication and rehabilitation expenses are absorbed by the contour without driving the family into poverty."
+    },
+    profile_maternity_mom: {
+      title: "Profile: Maternity / Childcare Mom (1.4x)",
+      desc: "Childcare is credited as vital physical foundation labor with a 1.4x multiplier and zero pension penalty.",
+      example: "Example: Base $1,300 × 1.4 = $1,820/mo during active parenting years."
+    },
+    profile_digital_specialist: {
+      title: "Profile: Digital Specialist / AI Audit (⊖ A)",
+      desc: "Engineers, developers, and analysts earning Action Points through open-source AI auditing and data verification.",
+      example: "Example: Steady $1,400/mo baseline scaled upward by planetary tech-rent dividends."
+    },
+    profile_laid_off_office: {
+      title: "Profile: AI-Displaced Office Worker (Retraining)",
+      desc: "Transition buffer during reskilling: 0.75x adaptation rate for the first 2 years, rising to 1.05x afterward.",
+      example: "Example: Prevents sudden destitution from AI automation while funding practical retraining."
+    },
+    profile_gamer_strategist: {
+      title: "Profile: Young Gamer-Strategist (Sim Turbine)",
+      desc: "Channels competitive strategy gaming into hardcore stress-testing of engineering and economic models (1.25x under 30, 1.45x after).",
+      example: "Example: At age 22, earns $1,500/mo running disaster simulations before transitioning into frontier engineering."
+    },
+    profile_regular_child: {
+      title: "Profile: Regular Child (Reverse Inheritance after 18)",
+      desc: "Protected by a childhood safety allowance until 18, then switches to an independent account streaming micro-dividends to parents.",
+      example: "Example: After age 18, generates $580/mo (or $1,392/mo in the Space Contour) directly to those who raised them."
+    },
+    profile_special_child: {
+      title: "Profile: Special Needs Child (3x Shield)",
+      desc: "Triple protective dome (3x) and full coverage of specialized therapy and medical expenses.",
+      example: "Example: High rehabilitation costs ($750/mo) are completely offset by the $1,950/mo dedicated shield inflow."
+    },
+    profile_pensioner_wisdom: {
+      title: "Profile: Retiree / Wisdom Tier Mentor",
+      desc: "Waives mandatory work quotas, activates anti-fraud biometric domes, and pays mentorship dividends.",
+      example: "Example: Guaranteed $1,250/mo indexed to tech-rent comfortably covers living and senior healthcare."
+    },  
+    calc_mode: {
+      title: "Calculation Modes (Damping Regimes)",
+      desc: "Sets the split between the 80% conservative shield and 20% venture contour, as well as systemic friction loss.",
+      example: "Example: In 'Stress Economy', 85% goes to the protective shield while friction loss rises from 5% to 15%."
+    },
+    startupTreats: {
+      title: "Startup Treats (Phase 0→1)",
+      desc: "Venture onboarding bonus during the first 36 months to offset initial friction and build an early safety cushion.",
+      example: "Example: On a $2,000/mo family inflow, the system adds +25% ($500/mo) during years 1–3."
+    },
+    spaceContour: {
+      title: "Space Contour & Reverse Inheritance",
+      desc: "After age 18, grown children stream a micro-dividend to those who raised them. Orbital and frontier engineering multiplies this flow by 2.4x.",
+      example: "Example: Instead of $220/mo, a grown space engineer generates $528/mo directly to their parents' personal account."
+    },
+    floatingPension: {
+      title: "Floating Wisdom Tier (Age 75)",
+      desc: "Adjusts active contribution thresholds toward age 75 as healthy longevity increases, while preserving unconditional basic security.",
+      example: "Example: Full work multipliers remain active until 75, transitioning smoothly into mentorship dividends afterward."
+    },
+    stressInjury: {
+      title: "Stress Test: Breadwinner Injury",
+      desc: "From Year 5 to 7 (months 60–84), primary earner income drops by 60%, while the Med-Shield automatically covers 75% of emergency medical bills.",
+      example: "Example: Out of $800/mo extra medical costs, the family pays only $200/mo while the 80% shield absorbs income loss."
+    },
+    stressCrisis: {
+      title: "Stress Test: Global Market Crash (Year 12)",
+      desc: "At month 144, the venture contour drops by 35%, while the 80% hard-asset shield dips only 2% due to viscous damping.",
+      example: "Example: On a $100,000 Vessel ($80k shield / $20k venture), total drawdown is ~$8,600 instead of a 50% wipeout."
+    },
+    stressBlackout: {
+      title: "Stress Test: 30-Day Grid Blackout",
+      desc: "Simulates total power and network loss at month 200. Activates the hardware 30-day offline chip buffer (NFC/Bluetooth).",
+      example: "Example: The family continues paying for food and medicine offline using 1 month of pre-reserved shield funds."
+    }
+  }
+};
+
+// === js/engine.js ===
+function runSimulation(state) {
+  const {
+    members = [],
+    calcModeId = 'standard',
+    toggles = {
+      startupTreats: true,
+      spaceContour: true,
+      floatingPension: true,
+      stressInjury: false,
+      stressCrisis: false,
+      stressBlackout: false
+    },
+    selectedMonth = 180
+  } = state;
+
+  const mode = CONFIG.calcModes[calcModeId] || CONFIG.calcModes.standard;
+  const wisdomThreshold = toggles.floatingPension ? 75 : 60;
+
+  const history = [];
+  let totalVessel = 0;
+  let totalReversePool = 0;
+
+  for (let m = 1; m <= CONFIG.totalMonths; m++) {
+    const year = m / 12;
+    let grossIncome = 0;
+    let baseExpenses = 350; // Базовая коммуналка/жильё на семью
+    let monthlyReverse = 0;
+    let offlineBuffer = 0;
+
+    // Рост технологической ренты ИИ и автоматизации
+    const techRentBoost = 1 + (year * 0.024);
+
+    members.forEach(person => {
+      const currentAge = person.age + year;
+      const role = person.profileId;
+
+      if (role === 'worker_kot') {
+        grossIncome += (currentAge < wisdomThreshold ? 1450 * 1.5 : 1200) * techRentBoost;
+        baseExpenses += 480;
+        offlineBuffer += 650;
+      } else if (role === 'single_breadwinner') {
+        grossIncome += (currentAge < wisdomThreshold ? 1550 * 1.8 : 1300) * techRentBoost;
+        baseExpenses += 520;
+        offlineBuffer += 700;
+      } else if (role === 'disabled_parent') {
+        grossIncome += 1650 * techRentBoost;
+        baseExpenses += 620;
+        offlineBuffer += 850;
+      } else if (role === 'maternity_mom') {
+        grossIncome += (currentAge < wisdomThreshold ? 1300 * 1.4 : 1150) * techRentBoost;
+        baseExpenses += 460;
+        offlineBuffer += 650;
+      } else if (role === 'digital_specialist') {
+        grossIncome += (currentAge < wisdomThreshold ? 1400 : 1150) * techRentBoost;
+        baseExpenses += 500;
+        offlineBuffer += 650;
+      } else if (role === 'laid_off_office') {
+        const adaptMult = year <= 2 ? 0.75 : 1.05;
+        grossIncome += 1250 * adaptMult * techRentBoost;
+        baseExpenses += 470;
+        offlineBuffer += 600;
+      } else if (role === 'gamer_strategist') {
+        const turbineMult = (currentAge >= 18 && currentAge <= 30) ? 1.25 : 1.45;
+        grossIncome += 1200 * turbineMult * techRentBoost;
+        baseExpenses += 480;
+        offlineBuffer += 650;
+      } else if (role === 'pensioner_wisdom') {
+        grossIncome += 1250 * techRentBoost;
+        baseExpenses += 490;
+        offlineBuffer += 700;
+      } else if (role === 'special_child') {
+        grossIncome += 1950 * techRentBoost;
+        baseExpenses += 750;
+        offlineBuffer += 950;
+      } else if (role === 'regular_child') {
+        if (currentAge < 18) {
+          grossIncome += 480;
+          baseExpenses += 380;
+          offlineBuffer += 400;
+        } else {
+          // Ребёнок вырос -> Обратное наследство родителям
+          const spaceMult = toggles.spaceContour ? mode.spaceMultiplier : 1.0;
+          const childDividend = 580 * spaceMult * techRentBoost;
+          monthlyReverse += childDividend;
+          grossIncome += childDividend;
+        }
+      }
+    });
+
+    // Пряники старта (Фаза 0->1, первые 36 месяцев)
+    if (toggles.startupTreats && m <= 36) {
+      grossIncome += 550 * members.length;
+    }
+
+    // Учёт системного трения выбранного режима подсчёта
+    grossIncome *= (1 - mode.frictionLoss);
+
+    // Стресс-тест 1: Тяжёлая травма кормильца (годы 5-7, мес. 49-84)
+    if (toggles.stressInjury && m >= 49 && m <= 84) {
+      grossIncome *= 0.88;
+      baseExpenses += 450;
+    }
+
+    // Стресс-тест 2: Мировой финансовый кризис на 12-м году (мес. 133-156)
+    if (toggles.stressCrisis && m >= 133 && m <= 156) {
+      grossIncome *= 0.91;
+    }
+
+    // Непериодическая пульсация числа Пи (защита от мёртвого замка)
+    const piWave = 1 + 0.028 * Math.sin(m * 0.314159);
+    grossIncome *= piWave;
+    monthlyReverse *= piWave;
+
+    const netCashFlow = grossIncome - baseExpenses;
+    totalVessel = Math.max(0, totalVessel + netCashFlow);
+
+    if (netCashFlow > 0) {
+      totalReversePool += Math.min(monthlyReverse, netCashFlow);
+    }
+
+    history.push({
+      month: m,
+      year: Math.floor((m - 1) / 12) + 1,
+      monthInYear: ((m - 1) % 12) + 1,
+      totalVessel: Math.round(totalVessel),
+      cumulativeInheritance: Math.round(totalReversePool),
+      grossIncome: Math.round(grossIncome),
+      reverseInheritanceFlow: Math.round(monthlyReverse),
+      totalExpenses: Math.round(baseExpenses),
+      netCashFlow: Math.round(netCashFlow),
+      offlineChipBuffer: Math.round(offlineBuffer)
+    });
+  }
+
+  const activeIndex = Math.min(Math.max(selectedMonth - 1, 0), history.length - 1);
+  const currentSnapshot = history[activeIndex];
+  const isStable = currentSnapshot.netCashFlow >= 0 && currentSnapshot.totalVessel >= currentSnapshot.totalExpenses;
+
+  return {
+    history,
+    snapshot: currentSnapshot,
+    isStable
+  };
+}
+
+// === js/charts.js ===
+function setupCanvas(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const width = rect.width || 600;
+  const height = rect.height || 220;
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  return { ctx, width, height };
+}
+
+function formatShortVal(val, symbol) {
+  const abs = Math.abs(val);
+  const sign = val < 0 ? '-' : '';
+  if (abs >= 1000000) return `${sign}${symbol}${(abs / 1000000).toFixed(1)}M`;
+  if (abs >= 1000) return `${sign}${symbol}${(abs / 1000).toFixed(0)}k`;
+  return `${sign}${symbol}${Math.round(abs)}`;
+}
+
+function drawCapitalChart(canvas, history, baselineHistory, selectedMonth, currency) {
+  if (!canvas || !history.length) return;
+  const { ctx, width, height } = setupCanvas(canvas);
+  const pad = { top: 20, right: 20, bottom: 28, left: 65 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+
+  ctx.clearRect(0, 0, width, height);
+
+  const rate = currency.rate;
+  let maxVal = 1000 * rate;
+  history.forEach(d => {
+    if (d.totalVessel * rate > maxVal) maxVal = d.totalVessel * rate;
+  });
+  if (baselineHistory) {
+    baselineHistory.forEach(d => {
+      if (d.totalVessel * rate > maxVal) maxVal = d.totalVessel * rate;
+    });
+  }
+  maxVal *= 1.1;
+
+  const getX = (idx) => pad.left + (idx / (history.length - 1)) * plotW;
+  const getY = (val) => pad.top + plotH - (val / maxVal) * plotH;
+
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '11px system-ui, sans-serif';
+  ctx.textAlign = 'right';
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxVal / 4) * i;
+    const y = getY(val);
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(width - pad.right, y);
+    ctx.stroke();
+    ctx.fillText(formatShortVal(val, currency.symbol), pad.left - 8, y + 4);
+  }
+
+  // Вклад «Обратного наследства»
+  ctx.beginPath();
+  ctx.moveTo(getX(0), getY(0));
+  history.forEach((d, i) => ctx.lineTo(getX(i), getY(d.cumulativeInheritance * rate)));
+  ctx.lineTo(getX(history.length - 1), getY(0));
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(168, 85, 247, 0.25)';
+  ctx.fill();
+
+  // Общий «Сосуд жизни»
+  ctx.beginPath();
+  history.forEach((d, i) => {
+    const x = getX(i);
+    const y = getY(d.totalVessel * rate);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Линия сравнения «Было / Стало»
+  if (baselineHistory && baselineHistory.length === history.length) {
+    ctx.beginPath();
+    ctx.setLineDash([5, 5]);
+    baselineHistory.forEach((d, i) => {
+      const x = getX(i);
+      const y = getY(d.totalVessel * rate);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Маркер выбранного месяца
+  const activeIdx = Math.min(Math.max(selectedMonth - 1, 0), history.length - 1);
+  const markerX = getX(activeIdx);
+  ctx.beginPath();
+  ctx.moveTo(markerX, pad.top);
+  ctx.lineTo(markerX, height - pad.bottom);
+  ctx.strokeStyle = '#f43f5e';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.textAlign = 'center';
+  for (let yr = 0; yr <= 40; yr += 5) {
+    const idx = yr === 0 ? 0 : yr * 12 - 1;
+    ctx.fillText(`${yr}г`, getX(idx), height - 8);
+  }
+}
+
+function drawCashflowChart(canvas, history, selectedMonth, currency) {
+  if (!canvas || !history.length) return;
+  const { ctx, width, height } = setupCanvas(canvas);
+  const pad = { top: 20, right: 20, bottom: 28, left: 65 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+
+  ctx.clearRect(0, 0, width, height);
+
+  const rate = currency.rate;
+  let maxVal = 500 * rate;
+  history.forEach(d => {
+    const m = Math.max(d.grossIncome * rate, d.totalExpenses * rate);
+    if (m > maxVal) maxVal = m;
+  });
+  maxVal *= 1.15;
+
+  const getX = (idx) => pad.left + (idx / (history.length - 1)) * plotW;
+  const getY = (val) => pad.top + plotH - (val / maxVal) * plotH;
+
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '11px system-ui, sans-serif';
+  ctx.textAlign = 'right';
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxVal / 4) * i;
+    const y = getY(val);
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(width - pad.right, y);
+    ctx.stroke();
+    ctx.fillText(formatShortVal(val, currency.symbol), pad.left - 8, y + 4);
+  }
+
+  const drawLine = (getter, color, lineWidth = 2) => {
+    ctx.beginPath();
+    history.forEach((d, i) => {
+      const x = getX(i);
+      const y = getY(getter(d) * rate);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+  };
+
+  drawLine(d => d.grossIncome, '#10b981', 2.2);
+  drawLine(d => d.totalExpenses, '#ef4444', 2);
+  drawLine(d => d.reverseInheritanceFlow, '#a855f7', 1.8);
+
+  const activeIdx = Math.min(Math.max(selectedMonth - 1, 0), history.length - 1);
+  const markerX = getX(activeIdx);
+  ctx.beginPath();
+  ctx.moveTo(markerX, pad.top);
+  ctx.lineTo(markerX, height - pad.bottom);
+  ctx.strokeStyle = '#f43f5e';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+}
+
+// === js/main.js ===
+const DICTIONARIES = { ru, en };
+
+// Глобальное состояние приложения
+const state = {
+  lang: 'ru',
+  currencyId: 'USD',
+  calcModeId: 'standard',
+  selectedMonth: CONFIG.defaultMonth,
+  members: [...PRESETS.special_family],
+  baselineHistory: null, // Для сравнения «Было / Стало»
+  toggles: {
+    startupTreats: true,
+    spaceContour: true,
+    floatingPension: true,
+    stressInjury: false,
+    stressCrisis: false,
+    stressBlackout: false
+  }
+};
+
+function t(path) {
+  const dict = DICTIONARIES[state.lang] || DICTIONARIES.ru;
+  return path.split('.').reduce((acc, part) => acc && acc[part], dict) || path;
+}
+
+function formatMoney(usdAmount) {
+  const curr = CONFIG.currencies[state.currencyId];
+  const converted = Math.round(usdAmount * curr.rate);
+  return `${curr.symbol}${converted.toLocaleString('ru-RU')}`;
+}
+
+// Открытие модального окна с пояснительной запиской и примером
+function openHelpModal(topicKey) {
+  const modal = document.getElementById('help-modal');
+  const titleEl = document.getElementById('help-title');
+  const descEl = document.getElementById('help-desc');
+  const exEl = document.getElementById('help-example');
+
+  const note = t(`notes.${topicKey}`);
+  if (!note || typeof note !== 'object') return;
+
+  titleEl.textContent = note.title;
+  descEl.textContent = note.desc;
+  exEl.textContent = note.example;
+  modal.classList.add('open');
+}
+
+// Перевод всех текстовых узлов с атрибутом data-i18n
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+  renderMembersList();
+  updateSimulation();
+}
+
+// Отрисовка списка членов семьи
+function renderMembersList() {
+  const container = document.getElementById('members-list');
+  if (!container) return;
+  container.innerHTML = '';
+
+  state.members.forEach((member, idx) => {
+    const row = document.createElement('div');
+    row.className = 'member-row';
+
+    const ageInput = document.createElement('input');
+    ageInput.type = 'number';
+    ageInput.min = 0;
+    ageInput.max = 90;
+    ageInput.value = member.age;
+    ageInput.className = 'age-input';
+    ageInput.onchange = (e) => {
+      state.members[idx].age = Number(e.target.value) || 0;
+      updateSimulation();
+    };
+
+    const select = document.createElement('select');
+    select.className = 'profile-select';
+    PROFILES.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `${p.icon} ${t(`profiles.${p.id}`)}`;
+      if (p.id === member.profileId) opt.selected = true;
+      select.appendChild(opt);
+    });
+    select.onchange = (e) => {
+      state.members[idx].profileId = e.target.value;
+      updateSimulation();
+    };
+
+    const helpBtn = document.createElement('button');
+    helpBtn.type = 'button';
+    helpBtn.className = 'help-btn';
+    helpBtn.textContent = '?';
+    helpBtn.onclick = () => openHelpModal(`profile_${member.profileId}`);
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'del-btn';
+    delBtn.textContent = '×';
+    delBtn.onclick = () => {
+      state.members.splice(idx, 1);
+      renderMembersList();
+      updateSimulation();
+    };
+
+    row.append(ageInput, select, helpBtn, delBtn);
+    container.appendChild(row);
+  });
+}
+
+// Главный цикл перерасчёта и обновления экрана
+function updateSimulation() {
+  const result = runSimulation(state);
+  const snap = result.snapshot;
+  const curr = CONFIG.currencies[state.currencyId];
+  const m = state.selectedMonth;
+
+  // Определяем фазу развития цикла
+  let phaseKey = 'ui.phase_1';
+  if (m > 36 && m <= 180) phaseKey = 'ui.phase_2';
+  else if (m > 180 && m <= 360) phaseKey = 'ui.phase_3';
+  else if (m > 360) phaseKey = 'ui.phase_4';
+
+  // Обновляем 4 карточки метрик
+  document.getElementById('metric-vessel').textContent = formatMoney(snap.totalVessel);
+  document.getElementById('metric-net').textContent = state.toggles.stressBlackout
+    ? t('ui.offline_mode_badge')
+    : `${snap.netCashFlow >= 0 ? '+' : ''}${formatMoney(snap.netCashFlow)}${t('ui.per_month')}`;
+  document.getElementById('metric-inheritance').textContent = `${formatMoney(snap.reverseInheritanceFlow)}${t('ui.per_month')}`;
+  document.getElementById('metric-chip').textContent = formatMoney(snap.offlineChipBuffer);
+
+  // Заголовок времени + текущая фаза
+  const year = Math.floor((m - 1) / 12) + 1;
+  const monthInYear = ((m - 1) % 12) + 1;
+  document.getElementById('time-header').textContent =
+    `${t('ui.family_state')}: ${t('ui.year')} ${year}, ${t('ui.month')} ${monthInYear} (${t(phaseKey)})`;
+  document.getElementById('slider-label').textContent =
+    `${m} ${t('ui.months_short')} (${t('ui.year')} ${year})`;
+
+  // Динамическая статусная плашка внизу
+  const statusEl = document.getElementById('status-banner');
+  const activeInjury = state.toggles.stressInjury && m >= 49 && m <= 84;
+  const activeCrisis = state.toggles.stressCrisis && m >= 133 && m <= 156;
+
+  if (state.toggles.stressBlackout) {
+    statusEl.className = 'status-banner blackout';
+    statusEl.textContent = `${t('ui.status_blackout')} (${formatMoney(snap.offlineChipBuffer)})`;
+  } else if (activeInjury) {
+    statusEl.className = 'status-banner warning';
+    statusEl.textContent = t('ui.status_injury');
+  } else if (activeCrisis) {
+    statusEl.className = 'status-banner warning';
+    statusEl.textContent = t('ui.status_crisis');
+  } else if (result.isStable) {
+    statusEl.className = 'status-banner stable';
+    statusEl.textContent = t('ui.status_stable');
+  } else {
+    statusEl.className = 'status-banner warning';
+    statusEl.textContent = t('ui.status_warning');
+  }
+
+  // Отрисовка графиков
+  drawCapitalChart(
+    document.getElementById('chart-capital'),
+    result.history,
+    state.baselineHistory,
+    state.selectedMonth,
+    curr
+  );
+  drawCashflowChart(
+    document.getElementById('chart-cashflow'),
+    result.history,
+    state.selectedMonth,
+    curr
+  );
+
+  window.__lastHistory = result.history;
+}
+
+
+// Экспорт расчётов в CSV (для Excel)
+function exportToCSV() {
+  const history = window.__lastHistory || [];
+  const rate = CONFIG.currencies[state.currencyId].rate;
+  const headers = ['Month', 'Year', 'TotalVessel', 'Shield80', 'Venture20', 'GrossIncome', 'Expenses', 'NetFlow'];
+  const rows = history.map(d => [
+    d.month,
+    d.year,
+    Math.round(d.totalVessel * rate),
+    Math.round(d.shieldCapital * rate),
+    Math.round(d.ventureCapital * rate),
+    Math.round(d.grossIncome * rate),
+    Math.round(d.totalExpenses * rate),
+    Math.round(d.netCashFlow * rate)
+  ].join(','));
+
+  const csvContent = [headers.join(','), ...rows].join('\r\n');
+  const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `gsc_simulation_${state.currencyId}.csv`;
+  link.click();
+}
+
+// Инициализация событий при загрузке страницы
+document.addEventListener('DOMContentLoaded', () => {
+  // Переключатель языка
+  document.getElementById('select-lang').onchange = (e) => {
+    state.lang = e.target.value;
+    applyTranslations();
+  };
+
+  // Переключатель валюты
+  document.getElementById('select-currency').onchange = (e) => {
+    state.currencyId = e.target.value;
+    updateSimulation();
+  };
+
+  // Переключатель режима подсчёта
+  document.getElementById('select-mode').onchange = (e) => {
+    state.calcModeId = e.target.value;
+    updateSimulation();
+  };
+
+  // Ползунок времени
+  document.getElementById('month-slider').oninput = (e) => {
+    state.selectedMonth = Number(e.target.value);
+    updateSimulation();
+  };
+
+  // Чекбоксы регуляторов и стресс-тестов
+  document.querySelectorAll('[data-toggle]').forEach(chk => {
+    chk.onchange = (e) => {
+      const key = e.target.getAttribute('data-toggle');
+      state.toggles[key] = e.target.checked;
+      updateSimulation();
+    };
+  });
+
+  // Пресеты семей
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.onclick = () => {
+      const presetKey = btn.getAttribute('data-preset');
+      state.members = JSON.parse(JSON.stringify(PRESETS[presetKey]));
+      renderMembersList();
+      updateSimulation();
+    };
+  });
+
+  // Добавление нового человека
+  document.getElementById('btn-add-member').onclick = () => {
+    state.members.push({ profileId: 'worker_kot', age: 30 });
+    renderMembersList();
+    updateSimulation();
+  };
+
+  // Фиксация базовой линии для сравнения «Было / Стало»
+  document.getElementById('btn-pin-baseline').onclick = (e) => {
+    if (state.baselineHistory) {
+      state.baselineHistory = null;
+      e.target.classList.remove('active');
+    } else {
+      state.baselineHistory = JSON.parse(JSON.stringify(window.__lastHistory));
+      e.target.classList.add('active');
+    }
+    updateSimulation();
+  };
+
+  // Кнопка выгрузки CSV
+  document.getElementById('btn-export-csv').onclick = exportToCSV;
+
+  // Кнопки пояснительных записок [?]
+  document.querySelectorAll('[data-help]').forEach(btn => {
+    btn.onclick = () => openHelpModal(btn.getAttribute('data-help'));
+  });
+
+  // Закрытие модального окна справки
+  document.getElementById('help-close').onclick = () => {
+    document.getElementById('help-modal').classList.remove('open');
+  };
+
+  window.addEventListener('resize', updateSimulation);
+  applyTranslations();
+});
+</script>
+</body>
+</html>

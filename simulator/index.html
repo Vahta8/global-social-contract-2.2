@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Social Contract 2.4 — Modular Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Верхняя панель управления: Язык, Валюта, Режим подсчёта -->
+    <header class="top-bar">
+      <div>
+        <h1 data-i18n="title">Глобальный Социальный Контракт 2.4</h1>
+        <p class="subtitle" data-i18n="subtitle"></p>
+      </div>
+      <div class="toolbar">
+        <label>
+          <span data-i18n="ui.lang_label">Язык</span>:
+          <select id="select-lang">
+            <option value="ru">RU (Русский)</option>
+            <option value="en">EN (English)</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="ui.curr_label">Валюта</span>:
+          <select id="select-currency">
+            <option value="USD">USD ($)</option>
+            <option value="POINTS">Баллы (⚡)</option>
+            <option value="RUB">RUB (₽)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="CNY">CNY (¥)</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="ui.mode_label">Система подсчёта</span>:
+          <select id="select-mode">
+            <option value="standard" data-i18n="ui.mode_standard">Стандарт (80/20)</option>
+            <option value="strict" data-i18n="ui.mode_strict">Стресс-экономика (85/15)</option>
+            <option value="accelerated" data-i18n="ui.mode_accelerated">Вязкое скольжение (70/30)</option>
+          </select>
+          <button type="button" class="help-btn" data-help="calc_mode">?</button>
+        </label>
+      </div>
+    </header>
+
+    <!-- Готовые сценарии -->
+    <section class="presets-bar">
+      <span data-i18n="ui.presets_title">Готовые жизненные сценарии:</span>
+      <button type="button" data-preset="special_family" data-i18n="ui.preset_special"></button>
+      <button type="button" data-preset="disabled_mortgage" data-i18n="ui.preset_disabled"></button>
+      <button type="button" data-preset="single_mom_grandma" data-i18n="ui.preset_mom"></button>
+      <button type="button" data-preset="office_and_gamer" data-i18n="ui.preset_office"></button>
+    </section>
+
+    <!-- Основная сетка: Левая колонка (Настройки) + Правая колонка (Графики) -->
+    <main class="main-grid">
+      <aside class="controls-panel">
+        <div class="card">
+          <h2 data-i18n="ui.sec_family">1. Состав семьи</h2>
+          <div id="members-list"></div>
+          <button type="button" id="btn-add-member" class="primary-btn" data-i18n="ui.btn_add_member"></button>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="ui.sec_controls">2. Регуляторы и потрясения</h2>
+          <div class="toggle-row">
+            <label><input type="checkbox" data-toggle="startupTreats" checked> <span data-i18n="ui.tog_treats"></span></label>
+            <button type="button" class="help-btn" data-help="startupTreats">?</button>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" data-toggle="spaceContour" checked> <span data-i18n="ui.tog_space"></span></label>
+            <button type="button" class="help-btn" data-help="spaceContour">?</button>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" data-toggle="floatingPension" checked> <span data-i18n="ui.tog_pension"></span></label>
+            <button type="button" class="help-btn" data-help="floatingPension">?</button>
+          </div>
+          <hr>
+          <div class="toggle-row">
+            <label><input type="checkbox" data-toggle="stressInjury"> <span data-i18n="ui.tog_injury"></span></label>
+            <button type="button" class="help-btn" data-help="stressInjury">?</button>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" data-toggle="stressCrisis"> <span data-i18n="ui.tog_crisis"></span></label>
+            <button type="button" class="help-btn" data-help="stressCrisis">?</button>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" data-toggle="stressBlackout"> <span data-i18n="ui.tog_blackout"></span></label>
+            <button type="button" class="help-btn" data-help="stressBlackout">?</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="results-panel">
+        <div class="results-header">
+          <h2 id="time-header">Состояние семьи: Год 15, Месяц 1</h2>
+          <div class="action-buttons">
+            <button type="button" id="btn-pin-baseline" class="secondary-btn" data-i18n="ui.btn_pin"></button>
+            <button type="button" id="btn-export-csv" class="secondary-btn" data-i18n="ui.btn_csv"></button>
+          </div>
+        </div>
+
+        <!-- 4 карточки метрик -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label" data-i18n="ui.m_vessel"></span>
+            <strong id="metric-vessel" class="metric-val">$0</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label" data-i18n="ui.m_net"></span>
+            <strong id="metric-net" class="metric-val">$0/мес</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label" data-i18n="ui.m_inheritance"></span>
+            <strong id="metric-inheritance" class="metric-val">$0/мес</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label" data-i18n="ui.m_chip"></span>
+            <strong id="metric-chip" class="metric-val">$0</strong>
+          </div>
+        </div>
+
+        <!-- График А с легендой -->
+        <div class="card chart-box">
+          <div class="chart-header">
+            <h3 data-i18n="ui.chart_a_title"></h3>
+            <div class="legend">
+              <span><i class="dot" style="background:#38bdf8"></i><span data-i18n="ui.leg_vessel"></span></span>
+              <span><i class="dot" style="background:#a855f7"></i><span data-i18n="ui.leg_inheritance"></span></span>
+              <span><i class="dot dashed" style="border-color:#f59e0b"></i><span data-i18n="ui.leg_baseline"></span></span>
+            </div>
+          </div>
+          <canvas id="chart-capital"></canvas>
+        </div>
+
+        <!-- График Б с легендой -->
+        <div class="card chart-box">
+          <div class="chart-header">
+            <h3 data-i18n="ui.chart_b_title"></h3>
+            <div class="legend">
+              <span><i class="dot" style="background:#10b981"></i><span data-i18n="ui.leg_inflow"></span></span>
+              <span><i class="dot" style="background:#ef4444"></i><span data-i18n="ui.leg_expense"></span></span>
+              <span><i class="dot" style="background:#a855f7"></i><span data-i18n="ui.leg_rev_flow"></span></span>
+            </div>
+          </div>
+          <canvas id="chart-cashflow"></canvas>
+        </div>
+
+        <!-- Ползунок времени с переводом краёв -->
+        <div class="card slider-box">
+          <div class="slider-labels">
+            <span data-i18n="ui.slider_start">0 мес.</span>
+            <strong id="slider-label">180 мес.</strong>
+            <span data-i18n="ui.slider_end">480 мес. (40 лет)</span>
+          </div>
+          <input type="range" id="month-slider" min="1" max="480" value="180">
+        </div>
+
+        <!-- Статусная плашка -->
+        <div id="status-banner" class="status-banner stable"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Модальное окно с пояснительной запиской и примером -->
+  <div id="help-modal" class="modal">
+    <div class="modal-content">
+      <button type="button" id="help-close" class="modal-close">×</button>
+      <h3 id="help-title"></h3>
+      <p id="help-desc"></p>
+      <div class="example-box">
+        <p id="help-example"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

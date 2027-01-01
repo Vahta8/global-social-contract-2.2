@@ -1,0 +1,46 @@
+export const CONFIG = {
+  totalMonths: 480, // Горизонт 40 лет
+  defaultMonth: 180, // Точка старта ползунка (15 лет)
+
+  // Валюты отображения и курсы относительно 1 USD
+  currencies: {
+    USD: { symbol: "$", rate: 1, labelKey: "curr_usd" },
+    POINTS: { symbol: "⚡", rate: 10, labelKey: "curr_points" }, // Баллы контура
+    RUB: { symbol: "₽", rate: 95, labelKey: "curr_rub" },
+    EUR: { symbol: "€", rate: 0.92, labelKey: "curr_eur" },
+    CNY: { symbol: "¥", rate: 7.2, labelKey: "curr_cny" }
+  },
+
+  // Системы подсчёта (режимы жёсткости модели)
+  calcModes: {
+    standard: {
+      id: "standard",
+      shieldRatio: 0.80,      // Консервативный щит 80%
+      ventureRatio: 0.20,     // Венчурный контур 20%
+      frictionLoss: 0.05,     // Базовое трение системы
+      spaceMultiplier: 2.4    // Космический контур x2.4
+    },
+    strict: {
+      id: "strict",
+      shieldRatio: 0.85,
+      ventureRatio: 0.15,
+      frictionLoss: 0.15,     // Повышенное трение / стресс-экономика
+      spaceMultiplier: 1.6
+    },
+    accelerated: {
+      id: "accelerated",
+      shieldRatio: 0.70,
+      ventureRatio: 0.30,
+      frictionLoss: 0.02,     // Низкое трение (вязкое скольжение)
+      spaceMultiplier: 3.0
+    }
+  },
+
+  // Базовые параметры регуляторов и потрясений
+  events: {
+    startupTreats: { startMonth: 1, endMonth: 36, bonusRate: 0.25 },
+    injuryStress: { startMonth: 60, endMonth: 84, incomeDrop: 0.60, medCostAdd: 800 },
+    globalCrisis: { startMonth: 144, endMonth: 168, marketDrop: 0.35 },
+    blackout30d: { triggerMonth: 200, offlineBufferDays: 30 }
+  }
+};
