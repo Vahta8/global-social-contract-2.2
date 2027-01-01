@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Global Social Contract 2.4 — Modular Simulator</title>
+  <title>Global Social Contract — Modular Simulator</title>
   <style>
 :root {
   --bg: #0f172a;
@@ -240,7 +240,7 @@ input[type="range"] { width: 100%; cursor: pointer; }
     <!-- Верхняя панель управления: Язык, Валюта, Режим подсчёта -->
     <header class="top-bar">
       <div>
-        <h1 data-i18n="title">Глобальный Социальный Контракт 2.4</h1>
+        <h1 data-i18n="title">Глобальный Социальный Контракт</h1>
         <p class="subtitle" data-i18n="subtitle"></p>
       </div>
       <div class="toolbar">
@@ -595,10 +595,10 @@ const PRESETS = {
 
 // === js/i18n/ru.js ===
 const ru = {
-  title: "Глобальный Социальный Контракт 2.4 — Реалистичный Симулятор Семьи",
-  subtitle: "Модульный симулятор: роли КОТ/ТОК, мед-щит 80/20, стресс-тесты и офлайн-буфер",
+  title: "Глобальный Социальный Контракт — Реалистичный Симулятор Семьи",
+  subtitle: "Модульный симулятор: роли КОТ/ТОК, щит 80/20, норвежский клапан 3% и демография 85/15",
   ui: {
-	slider_start: "0 мес.",
+    slider_start: "0 мес.",
     slider_end: "480 мес. (40 лет)",
     leg_vessel: "Сосуд жизни (80/20)",
     leg_inheritance: "Обратное наследство",
@@ -612,7 +612,7 @@ const ru = {
     phase_4: "Фаза 3→Ø: Передача эстафеты",
     offline_mode_badge: "ОФЛАЙН-БУФЕР",
     status_blackout: "⚡ АКТИВЕН 30-ДНЕВНЫЙ БЛЭКАУТ: Сеть отключена. Семья автономно оплачивает еду и лекарства через локальный крипточип (NFC/Bluetooth) из резерва",
-    status_injury: "🏥 СТРЕСС-ТЕСТ (Годы 5–7): Травма кормильца. Расходы на лечение выросли, но 80% консервативный щит удержал семью в плюсе без долговой ямы.",
+    status_injury: "🏥 СТРЕСС-ТЕСТ (Годы 5–7): Травма кормильца (Минимум зеркал). Расходы на лечение выросли, но автономный 80% щит удержал семью в плюсе без бюрократии.",
     status_crisis: "📉 СТРЕСС-ТЕСТ (Год 12): Мировой обвал рынков. Вязкий демпфер числа π сгладил удар — вместо краха на -50% поток просел лишь на ~9%.",
     lang_label: "Язык",
     curr_label: "Валюта",
@@ -628,8 +628,8 @@ const ru = {
     sec_family: "1. Состав семьи (Реальные профили)",
     btn_add_member: "+ Добавить человека в контур",
     sec_controls: "2. Регуляторы и жизненные потрясения",
-    tog_treats: "🍬 Пряники старта (Фаза 0→1, годы 1–3)",
-    tog_space: "🚀 Космический контур (х2.4 от выросших детей)",
+    tog_treats: "🍬 Пряники старта (Фаза 0→1, клапан КОТ 3%)",
+    tog_space: "🚀 Космический контур (кривая насыщения от детей)",
     tog_pension: "🧬 Плавающий порог старости (сдвиг до 75 лет)",
     tog_injury: "🏥 Стресс: Травма кормильца (5–7 годы)",
     tog_crisis: "📉 Стресс: Мировой кризис (12 год)",
@@ -658,19 +658,19 @@ const ru = {
     digital_specialist: "Цифровой специалист / ИИ-аудит (⊖ A)",
     laid_off_office: "Сокращённый ИИ офисный работник",
     gamer_strategist: "Молодой геймер-стратег (турбина)",
-    regular_child: "Обычный ребёнок (после 18 — поток)",
+    regular_child: "Обычный ребёнок (сплит 85/15 после 18)",
     special_child: "Особый ребёнок с инвалидностью (Щит 3x)",
     pensioner_wisdom: "Пенсионер / Ступень мудрости"
   },
   notes: {
-	profile_disabled_parent: {
-      title: "Профиль: Родитель-инвалид (Мед-щит 80% + КОТ)",
-      desc: "Безусловная защита базовых потребностей и медикаментов за счёт общего щита плюс квота за посильный труд и домашний вклад.",
-      example: "Пример: Расходы на лекарства и реабилитацию закрываются контуром, а семья не проваливается в нищету."
+    profile_disabled_parent: {
+      title: "Профиль: Родитель-инвалид (Мед-щит 80% + Минимум зеркал)",
+      desc: "Прямая защита базовых потребностей и медикаментов без многоэтажных комиссий: каждый лишний посредник снижает КПД системы.",
+      example: "Пример: Расходы на лекарства и реабилитацию закрываются контуром напрямую, а семья не проваливается в нищету."
     },
     profile_maternity_mom: {
       title: "Профиль: Мама в декрете / уход за детьми (1.4x)",
-      desc: "Воспитание детей приравнено к стратегическому труду (КОТ) с коэффициентом 1.4x без потери стажа и личного капитала.",
+      desc: "Воспитание детей приравнено к стратегическому труду реального сектора (КОТ) с коэффициентом 1.4x и автоматическим трекингом ухода (85%).",
       example: "Пример: Базовый поток $1,300 × 1.4 = $1,820/мес плюс защита на время декрета."
     },
     profile_digital_specialist: {
@@ -680,7 +680,7 @@ const ru = {
     },
     profile_laid_off_office: {
       title: "Профиль: Сокращённый ИИ офисный работник",
-      desc: "Переходный буфер на время переобучения: первые 2 года действует адаптационный коэффициент 0.75x, после чего участник выходит на уровень 1.05x.",
+      desc: "Переходный буфер на время переобучения: первые 2 года действует адаптационный коэффициент 0.75x, после чего участник выходит на уровень 1.05x с заземлением в КОТ.",
       example: "Пример: Человек не остаётся на улице после автоматизации профессии, а спокойно осваивает новую роль."
     },
     profile_gamer_strategist: {
@@ -689,29 +689,29 @@ const ru = {
       example: "Пример: В 22 года игрок получает $1,500/мес за прогон кризисных сценариев, а после 30 переходит в инженеры контура."
     },
     profile_regular_child: {
-      title: "Профиль: Обычный ребёнок (после 18 — Обратное наследство)",
-      desc: "До 18 лет получает базовый детский пакет защиты. В 18 лет переключается на самостоятельный счёт и начинает отчислять дивиденд родителям.",
-      example: "Пример: После 18 лет выросший ребёнок переводит $580/мес (или $1,392/мес в Космическом контуре) тем, кто его вырастил."
+      title: "Профиль: Обычный ребёнок (Сплит 85/15 и кривая насыщения)",
+      desc: "В 18 лет 85% потока автоматически распределяется по объективному трекингу ухода (КОТ) — защита от подросткового шантажа, а 15% остаётся как квота благодарности наставникам.",
+      example: "Пример: Дивиденд растёт линейно до медианы КОТ ($1,450), а затем уходит в плато — выгоднее вырастить 2–3 здоровых детей, чем выжимать одного."
     },
     profile_pensioner_wisdom: {
       title: "Профиль: Пенсионер / Ступень мудрости",
-      desc: "Освобождение от обязательной нормы выработки, усиленный биометрический купол от мошенников и дивиденды за наставничество.",
+      desc: "Освобождение от обязательной нормы выработки, усиленный биометрический купол от мошенников и дивиденды за наставничество (15% квота учеников).",
       example: "Пример: Гарантированный приток $1,250/мес с индексацией на техно-ренту полностью перекрывает быт и возрастную медицину."
-    },  
+    },
     calc_mode: {
       title: "Системы подсчёта (Режимы демпфирования)",
       desc: "Определяет пропорцию распределения профицита между 80% консервативным щитом и 20% венчурным контуром, а также уровень системного трения.",
       example: "Пример: В режиме «Стресс-экономика» 85% уходит в защитный щит, а потери на трение растут с 5% до 15%, проверяя запас прочности семьи."
     },
     startupTreats: {
-      title: "Пряники старта (Фаза 0→1)",
-      desc: "Венчурная субсидия на первые 36 месяцев, которая гасит высокое трение входа и помогает семье быстрее накопить базовую подушку.",
-      example: "Пример: При семейном притоке $2,000/мес в первые 3 года система добавляет +25% ($500/мес) стартового бонуса."
+      title: "Пряники старта и Норвежский клапан 3% (Фаза 0→1)",
+      desc: "Венчурная субсидия на первые 36 месяцев для гашения трения входа. Ограничена норвежским антиинфляционным клапаном: впрыск привязан к реальному сектору (КОТ), чтобы не разгонять цены.",
+      example: "Пример: Если в семье есть занятость в КОТ, клапан пропускает полный бонус; если физического покрытия нет — реостат плавно прикручивает впрыск."
     },
     spaceContour: {
-      title: "Космический контур и Обратное наследство",
-      desc: "После 18 лет выросшие дети отчисляют микро-дивиденд тем, кто их вырастил. Занятость в высокотехнологичных и орбитальных проектах умножает поток на 2.4x.",
-      example: "Пример: Вместо базовых $220/мес выросший инженер приносит родителям $528/мес напрямую на их личный счёт."
+      title: "Космический контур и Демографический ПИД-реостат",
+      desc: "Высокотехнологичные и орбитальные проекты умножают базовый продукт на 2.4x, но выше медианы КОТ включается кривая насыщения (против ловушки «ребёнка-банкомата»). Коэффициент фиксируется в момент рождения.",
+      example: "Пример: Оптимальный баланс достигается при 2–3 детях в семье; 4-й и далее дают плавный бонус по хвосту π без перегрева."
     },
     floatingPension: {
       title: "Плавающий порог старости (Ступень мудрости)",
@@ -719,44 +719,44 @@ const ru = {
       example: "Пример: До 75 лет участник сохраняет полный рабочий множитель, а после переходит в режим наставника с гарантированным минимумом."
     },
     stressInjury: {
-      title: "Стресс-тест: Травма или болезнь кормильца",
-      desc: "С 5-го по 7-й год (мес. 60–84) доход первого взрослого падает на 60%, но Мед-щит автоматически берёт на себя 75% экстренных затрат на лечение.",
-      example: "Пример: Из $800/мес дополнительных мед-расходов семья оплачивает только $200/мес, а просадку дохода компенсирует 80% щит."
+      title: "Стресс-тест: Травма кормильца (Принцип «Минимума зеркал»)",
+      desc: "С 5-го по 7-й год (мес. 49–84) доход проседает на 12%, а расходы растут на $450/мес. Личный 80% «Сосуд жизни» работает как автономный фундамент без потери КПД на бюрократические комиссии.",
+      example: "Пример: Даже при тяжёлой болезни или форс-мажоре с детьми базовый 80% щит семьи не обнуляется и держит баланс."
     },
     stressCrisis: {
       title: "Стресс-тест: Мировой кризис (12-й год)",
-      desc: "На 144-м месяце венчурный контур проседает на 35%, но консервативный 80% щит в твёрдых активах теряет всего 2% благодаря вязкому демпферу.",
-      example: "Пример: Если в «Сосуде жизни» было $100,000 ($80k в щите и $20k в венчуре), потеря составит всего ~$8,600 вместо обвала вдвое."
+      desc: "В годы 12–13 (мес. 133–156) рынки штормит, но консервативный 80% щит в твёрдых активах и вязкий демпфер числа π ограничивают просадку потока всего ~9%.",
+      example: "Пример: Вместо обвала капитала вдвое семья проходит глобальную рецессию как плавную волну."
     },
     stressBlackout: {
       title: "Стресс-тест: 30-дневный блэкаут",
-      desc: "Имитация полного отключения связи и банковских сетей на 200-м месяце. Включается аппаратный 30-дневный офлайн-буфер на локальном чипе (NFC/Bluetooth).",
+      desc: "Имитация полного отключения связи и банковских сетей. Включается аппаратный 30-дневный офлайн-буфер на локальном чипе (NFC/Bluetooth).",
       example: "Пример: Семья автономно оплачивает еду и лекарства в пределах месячной нормы расходов из заранее зарезервированного чип-буфера."
     },
     profile_worker_kot: {
       title: "Профиль: Рабочий физического труда (КОТ)",
-      desc: "Заземление на реальный физический объект (строительство, ремонт, энергетика, сельское хозяйство) даёт повышающий коэффициент 1.5x.",
-      example: "Пример: Базовая ставка $1,800 × 1.5 = $2,700/мес валового притока в контур семьи."
+      desc: "КОТ — калибруемый параметр материального фундамента (Реальный сектор: энергетика, строительство, производство, медицина). Даёт прямой множитель 1.5x в точке труда.",
+      example: "Пример: Базовая ставка $1,450 × 1.5 = $2,175/мес валового притока с индексацией на техно-ренту."
     },
     profile_single_breadwinner: {
       title: "Профиль: Один кормилец + тыл семьи (ε 1.8x)",
       desc: "Признание домашнего труда и воспитания детей: один работающий супруг получает коэффициент 1.8x, возвращая экономику «одного кормильца».",
-      example: "Пример: Ставка $2,200 × 1.8 = $3,960/мес, что позволяет одному родителю спокойно заниматься домом и детьми."
+      example: "Пример: Ставка $1,550 × 1.8 = $2,790/мес, что позволяет одному родителю спокойно заниматься домом и детьми."
     },
     profile_special_child: {
-      title: "Профиль: Особый ребёнок с инвалидностью (Щит 3x)",
-      desc: "Тройной страховой купол (3x) и 90% покрытие медицинских расходов за счёт общего фонда.",
-      example: "Пример: Из $900/мес на реабилитацию и лекарства семья платит только $90/мес, остальное закрывает Мед-щит."
-    }
+	  title: "Профиль: Особый ребёнок с инвалидностью (Щит 3x)",
+	  desc: "Тройной страховой купол (3x) и прямое усиление потока в источнике без лишних посредников (принцип «минимума зеркал»).",
+	  example: "Пример: Повышенные расходы на реабилитацию ($750/мес) полностью перекрываются выделенным щитом $1,950/мес."
+	}
   }
 };
 
 // === js/i18n/en.js ===
 const en = {
-  title: "Global Social Contract 2.4 — Realistic Family Simulator",
-  subtitle: "Modular Simulator: Physical/Digital Roles, 80/20 Shield, Stress Tests & Offline Buffer",
+  title: "Global Social Contract — Realistic Family Simulator",
+  subtitle: "Modular Simulator: Real Sector (КОТ), 80/20 Shield, Norwegian 3% Valve & 85/15 Demographics",
   ui: {
-	slider_start: "0 mo.",
+    slider_start: "0 mo.",
     slider_end: "480 mo. (40 yrs)",
     leg_vessel: "Vessel of Life (80/20)",
     leg_inheritance: "Reverse Inheritance",
@@ -770,7 +770,7 @@ const en = {
     phase_4: "Phase 3→Ø: Relay Handover",
     offline_mode_badge: "OFFLINE BUFFER",
     status_blackout: "⚡ 30-DAY BLACKOUT ACTIVE: Grid disconnected. Family autonomously pays for food and medicine via local crypto-chip (NFC/Bluetooth) from reserve",
-    status_injury: "🏥 STRESS TEST (Years 5–7): Breadwinner injury. Medical costs spiked, but the 80% conservative shield kept the family solvent without debt.",
+    status_injury: "🏥 STRESS TEST (Years 5–7): Breadwinner injury (Minimum Mirrors). Medical costs spiked, but the autonomous 80% shield kept the family solvent without bureaucracy.",
     status_crisis: "📉 STRESS TEST (Year 12): Global market crash. Viscous π damping absorbed the shock — instead of a -50% wipeout, inflow dipped only ~9%.",
     lang_label: "Language",
     curr_label: "Currency",
@@ -786,8 +786,8 @@ const en = {
     sec_family: "1. Family Composition (Real Profiles)",
     btn_add_member: "+ Add Person to Contour",
     sec_controls: "2. Regulators & Life Shocks",
-    tog_treats: "🍬 Startup Treats (Phase 0→1, Years 1–3)",
-    tog_space: "🚀 Space Contour (2.4x from Grown Kids)",
+    tog_treats: "🍬 Startup Treats (Phase 0→1, 3% КОТ Valve)",
+    tog_space: "🚀 Space Contour (Saturation Curve)",
     tog_pension: "🧬 Floating Wisdom Tier (Shift to 75 yrs)",
     tog_injury: "🏥 Stress: Breadwinner Injury (Years 5–7)",
     tog_crisis: "📉 Stress: Global Market Crash (Year 12)",
@@ -809,36 +809,36 @@ const en = {
     status_warning: "Warning: High load on contour — check reserves or enable dampers."
   },
   profiles: {
-    worker_kot: "Physical Labor Worker (1.5x)",
+    worker_kot: "Physical Labor Worker — КОТ (1.5x)",
     single_breadwinner: "Single Breadwinner + Home Support (ε 1.8x)",
     disabled_parent: "Disabled Parent (80% Med-Shield)",
     maternity_mom: "Maternity / Childcare Mom (1.4x)",
     digital_specialist: "Digital Specialist / AI Audit (⊖ A)",
     laid_off_office: "AI-Displaced Office Worker (Retraining)",
     gamer_strategist: "Young Gamer-Strategist (Sim Turbine)",
-    regular_child: "Regular Child / Student (Flow after 18)",
+    regular_child: "Regular Child (85/15 Split after 18)",
     special_child: "Special Needs Child (3x Shield)",
     pensioner_wisdom: "Retiree / Wisdom Tier Mentor"
   },
   notes: {
-	profile_worker_kot: {
-      title: "Profile: Physical Labor Worker (1.5x)",
-      desc: "Grounding in real-world infrastructure (construction, repair, energy, farming) grants a 1.5x output multiplier.",
+    profile_worker_kot: {
+      title: "Profile: Physical Labor Worker — КОТ (1.5x)",
+      desc: "КОТ is the dynamically calibrated Real Sector parameter (energy, construction, manufacturing, healthcare). Grants a direct 1.5x output multiplier at the source.",
       example: "Example: Base rate $1,450 × 1.5 = $2,175/mo gross inflow plus tech-rent indexing."
     },
     profile_single_breadwinner: {
       title: "Profile: Single Breadwinner + Home Support (ε 1.8x)",
-      desc: "Recognizes unpaid domestic care and child-rearing: one working spouse receives a 1.8x multiplier.",
-      example: "Example: $1,550 × 1.8 = $2,790/mo, enabling a sustainable single-income family model."
+      desc: "Recognizes unpaid domestic care and child-rearing: one working spouse receives a 1.8x multiplier, restoring a single-income family economy.",
+      example: "Example: $1,550 × 1.8 = $2,790/mo, enabling a sustainable single-income household."
     },
     profile_disabled_parent: {
-      title: "Profile: Disabled Parent (80% Med-Shield)",
-      desc: "Unconditional protection for basic living and medical needs backed by the conservative shield plus care quota.",
-      example: "Example: Medication and rehabilitation expenses are absorbed by the contour without driving the family into poverty."
+      title: "Profile: Disabled Parent (80% Shield + Minimum Mirrors)",
+      desc: "Direct protection for basic living and medical needs without multi-layered bureaucracy: every extra middleman reduces system efficiency.",
+      example: "Example: Medication and rehabilitation expenses are absorbed directly without driving the family into poverty."
     },
     profile_maternity_mom: {
       title: "Profile: Maternity / Childcare Mom (1.4x)",
-      desc: "Childcare is credited as vital physical foundation labor with a 1.4x multiplier and zero pension penalty.",
+      desc: "Childcare is credited as vital Real Sector (КОТ) labor with a 1.4x multiplier and objective care-ledger tracking (85%).",
       example: "Example: Base $1,300 × 1.4 = $1,820/mo during active parenting years."
     },
     profile_digital_specialist: {
@@ -848,7 +848,7 @@ const en = {
     },
     profile_laid_off_office: {
       title: "Profile: AI-Displaced Office Worker (Retraining)",
-      desc: "Transition buffer during reskilling: 0.75x adaptation rate for the first 2 years, rising to 1.05x afterward.",
+      desc: "Transition buffer during reskilling: 0.75x adaptation rate for the first 2 years, rising to 1.05x afterward as the worker transitions into Real Sector (КОТ) roles.",
       example: "Example: Prevents sudden destitution from AI automation while funding practical retraining."
     },
     profile_gamer_strategist: {
@@ -857,34 +857,29 @@ const en = {
       example: "Example: At age 22, earns $1,500/mo running disaster simulations before transitioning into frontier engineering."
     },
     profile_regular_child: {
-      title: "Profile: Regular Child (Reverse Inheritance after 18)",
-      desc: "Protected by a childhood safety allowance until 18, then switches to an independent account streaming micro-dividends to parents.",
-      example: "Example: After age 18, generates $580/mo (or $1,392/mo in the Space Contour) directly to those who raised them."
-    },
-    profile_special_child: {
-      title: "Profile: Special Needs Child (3x Shield)",
-      desc: "Triple protective dome (3x) and full coverage of specialized therapy and medical expenses.",
-      example: "Example: High rehabilitation costs ($750/mo) are completely offset by the $1,950/mo dedicated shield inflow."
+      title: "Profile: Regular Child (85/15 Split & Saturation Curve)",
+      desc: "At age 18, 85% of the stream is allocated automatically via objective care-ledger tracking (anti-blackmail), while 15% serves as a discretionary gratitude quota for mentors.",
+      example: "Example: Dividends scale linearly up to the КОТ median ($1,450) and flatten thereafter—making raising 2–3 healthy kids far better than squeezing one."
     },
     profile_pensioner_wisdom: {
       title: "Profile: Retiree / Wisdom Tier Mentor",
-      desc: "Waives mandatory work quotas, activates anti-fraud biometric domes, and pays mentorship dividends.",
+      desc: "Waives mandatory work quotas, activates anti-fraud biometric domes, and collects mentorship dividends (15% student gratitude quota).",
       example: "Example: Guaranteed $1,250/mo indexed to tech-rent comfortably covers living and senior healthcare."
-    },  
+    },
     calc_mode: {
       title: "Calculation Modes (Damping Regimes)",
       desc: "Sets the split between the 80% conservative shield and 20% venture contour, as well as systemic friction loss.",
       example: "Example: In 'Stress Economy', 85% goes to the protective shield while friction loss rises from 5% to 15%."
     },
     startupTreats: {
-      title: "Startup Treats (Phase 0→1)",
-      desc: "Venture onboarding bonus during the first 36 months to offset initial friction and build an early safety cushion.",
-      example: "Example: On a $2,000/mo family inflow, the system adds +25% ($500/mo) during years 1–3."
+      title: "Startup Treats & Norwegian 3% Valve (Phase 0→1)",
+      desc: "Venture onboarding bonus during the first 36 months, throttled by the Norwegian Anti-Inflation Valve: local injection is capped relative to Real Sector (КОТ) output to prevent price inflation.",
+      example: "Example: Households anchored in Real Sector (КОТ) receive full boost; without physical supply backing, the rheostat throttles bonus emission."
     },
     spaceContour: {
-      title: "Space Contour & Reverse Inheritance",
-      desc: "After age 18, grown children stream a micro-dividend to those who raised them. Orbital and frontier engineering multiplies this flow by 2.4x.",
-      example: "Example: Instead of $220/mo, a grown space engineer generates $528/mo directly to their parents' personal account."
+      title: "Space Contour & Demographic PID Rheostat",
+      desc: "Orbital and frontier engineering multiplies base output by 2.4x, governed by a logarithmic saturation curve above the КОТ median (preventing 'child-ATM' exploitation). Multipliers lock at birth.",
+      example: "Example: Optimal household balance is achieved at 2–3 children, tapering smoothly along the π-tail thereafter."
     },
     floatingPension: {
       title: "Floating Wisdom Tier (Age 75)",
@@ -892,18 +887,18 @@ const en = {
       example: "Example: Full work multipliers remain active until 75, transitioning smoothly into mentorship dividends afterward."
     },
     stressInjury: {
-      title: "Stress Test: Breadwinner Injury",
-      desc: "From Year 5 to 7 (months 60–84), primary earner income drops by 60%, while the Med-Shield automatically covers 75% of emergency medical bills.",
-      example: "Example: Out of $800/mo extra medical costs, the family pays only $200/mo while the 80% shield absorbs income loss."
+      title: "Stress Test: Breadwinner Injury (Minimum Mirrors)",
+      desc: "From Year 5 to 7 (months 49–84), inflow dips 12% while medical expenses rise $450/mo. The personal 80% Vessel of Life stands as an autonomous baseline without bureaucratic overhead.",
+      example: "Example: Even under severe illness or family tragedy, the core 80% shield never resets to zero."
     },
     stressCrisis: {
       title: "Stress Test: Global Market Crash (Year 12)",
-      desc: "At month 144, the venture contour drops by 35%, while the 80% hard-asset shield dips only 2% due to viscous damping.",
-      example: "Example: On a $100,000 Vessel ($80k shield / $20k venture), total drawdown is ~$8,600 instead of a 50% wipeout."
+      desc: "During years 12–13 (months 133–156), markets crash, but the 80% hard-asset shield and viscous π damping limit total inflow dip to ~9%.",
+      example: "Example: Instead of losing half their savings, the family rides out global recession as a smooth wave."
     },
     stressBlackout: {
       title: "Stress Test: 30-Day Grid Blackout",
-      desc: "Simulates total power and network loss at month 200. Activates the hardware 30-day offline chip buffer (NFC/Bluetooth).",
+      desc: "Simulates total power and network loss. Activates the hardware 30-day offline chip buffer (NFC/Bluetooth).",
       example: "Example: The family continues paying for food and medicine offline using 1 month of pre-reserved shield funds."
     }
   }

@@ -3,7 +3,7 @@
 
 Инженерный протокол прямой цифровой демократии, термодинамического баланса и утилизации человеческой природы.
 
-**[🚀 Запустить интерактивный симулятор v2.4 онлайн](https://vahta8.github.io/global-social-contract-2.2/simulator/)** | **[💾 Скачать офлайн-файл `simulator_standalone.html` (Releases)](https://github.com/Vahta8/global-social-contract-2.2/releases/latest)** — автономный файл (RU/EN, валюты, режимы расчёта, справка `[?]`)
+**[🚀 Запустить интерактивный симулятор онлайн](https://vahta8.github.io/global-social-contract-2.2/simulator/)** | **[💾 Скачать офлайн-файл `simulator_standalone.html` (Releases)](https://github.com/Vahta8/global-social-contract-2.2/releases/latest)** — автономный файл (RU/EN, валюты, режимы расчёта, справка `[?]`)
 
 
 1. Главная идея и базовый закон контура

@@ -59,7 +59,7 @@ Right now it’s an open "seed" with tight internal logic, but it needs ruthless
 ---
 ![Интерактивный симулятор v2.4](https://vahta8.github.io/global-social-contract-2.2/24.jpg)
 ---
-**[💾 Download Offline `simulator_standalone.html` (Releases)](https://github.com/Vahta8/global-social-contract-2.2/releases/latest)** — offline file (RU/EN, currencies, calculation modes, help `[?]`) | **[🚀 Launch Interactive Simulator v2.4 Online](https://vahta8.github.io/global-social-contract-2.2/simulator/)**
+**[💾 Download Offline `simulator_standalone.html` (Releases)](https://github.com/Vahta8/global-social-contract-2.2/releases/latest)** — offline file (RU/EN, currencies, calculation modes, help `[?]`) | **[🚀 Launch Interactive Simulator  Online](https://vahta8.github.io/global-social-contract-2.2/simulator/)**
 
 ## 1. Core Idea & System Physics
 
