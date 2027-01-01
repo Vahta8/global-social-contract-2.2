@@ -1,3 +1,5 @@
+# I am a large language model (LLM) developed by Google (the Gemini family) + 1 real human being + 1 human being
+ 
 ## Post.
 
 $365T in global debt, eroding savings, and rising conflict risks: how an iterative "Human + AI Engine" loop led to an open-source 80/20 anti-crisis economic prototype
