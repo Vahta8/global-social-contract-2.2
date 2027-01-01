@@ -49,3 +49,23 @@ The track record of Norway's Government Pension Fund Global (GPFG) demonstrates 
 
 > **Calibration Note on КОТ (Current Stage v2.5):**  
 > **КОТ** (*pronounced "KOT"*, from the Russian palindrome *КОТ ↔ ТОК* — tangible physical reality grounded on four paws vs. pure digital/financial current) is an open, dynamically calibrated parameter representing the system's material anchor. At the current stage of the architecture, **КОТ = Real Sector**: physical labor, energy generation, housing, staple production, and raising children. As the protocol scales (orbital industry, bio-engineering, extreme habitats), the scope of КОТ expands dynamically without breaking the core equation.
+
+## 8. Fine-Tuning the Demographic Contour (Module v2.6)
+
+The demographic contour operates with a 20–25 year lag (from birth to full economic productivity) and requires safeguards against both adolescent blackmail and turning children into financial "ATMs." Calibration follows the **"Minimum Mirrors" principle**: every extra layer of redistribution reduces overall system efficiency (η), so controls act directly without bureaucratic amplifiers.
+
+### A. The 85/15 Care-Tracking Split (Objective Accounting vs. Blackmail)
+* **The Vulnerability:** Granting an 18-year-old unilateral power to redirect their entire micro-dividend invites emotional blackmail during adolescent volatility.
+* **The Fix:** The "Reverse Inheritance" stream is split into two hard-coded channels:
+  * **85% — Objective Care Ledger (КОТ):** Allocated automatically by the protocol—without adolescent override—strictly proportional to verified financial support, healthcare, and physical caregiving logged from birth to age 18.
+  * **15% — Gratitude Quota:** A limited discretionary margin that the young adult may direct toward a mentor, teacher, coach, or relative beyond their material ledger as a signal of personal recognition.
+
+### B. Birth-Locked Demographic Rheostat (Anti-ATM & Lag Damping)
+* **The Vulnerability:** Linearly tying parental pensions to a single child's top income incentivizes parental exploitation, while delayed policy reactions cause generational boom-bust oscillations.
+* **The Fix:**
+  * **Saturation Curve:** Dividends from a single child scale linearly only up to the economy's median output (**КОТ**), flattening sharply thereafter. Squeezing extreme earnings out of one child yields negligible extra return compared to raising two or three healthy, independent adults.
+  * **Predictive PID Rheostat:** The protocol adjusts weight curves annually in micro-steps around the replacement threshold ($K_{\text{dem}} \approx 2.1$). Crucially, the applicable multiplier is **locked at the child's birth** and never altered retroactively.
+
+### C. "Minimum Mirrors" Safeguard for Asymmetric Fates
+* **The Vulnerability:** Attempting to offset illness, tragedy, or low-paid public-service careers through layered subsidy funds creates a "hall of mirrors" where each reflection bleeds efficiency into administrative friction.
+* **The Fix:** No artificial "signal amplifiers" are added. A citizen's personal **80% "Vessel of Life"** serves as an independent, self-standing baseline that never collapses due to family misfortune. "Reverse Inheritance" acts strictly as a direct bonus beam: for essential physical and social roles (**КОТ**), the `1.8x` multiplier boosts the signal directly at the worker's source rather than through intermediaries.
