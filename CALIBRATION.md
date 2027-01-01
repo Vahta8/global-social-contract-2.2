@@ -30,3 +30,22 @@
 
 ## 6. Marketing Ignition Resonator (`Stage 0`)
 * **The Rule:** Before launching technical rules, `5%` of the 20% Venture Contour is allocated to targeted, zero-hype onboarding—translating system physics into concrete real-world benefits for each demographic (mortgage/tool protection for builders, AI-transition grants for displaced office workers, and hardcore sandbox bounties for gamers).
+
+## 7. Norwegian Anti-Overheating Safeguards (Module v2.5)
+
+The track record of Norway's Government Pension Fund Global (GPFG) demonstrates how to shield massive reserves from political looting and domestic hyperinflation over decades, while also exposing the trap of "chronic sick-leave syndrome" under unconditional payouts. Three hard valves are integrated into the protocol:
+
+### A. Anti-Inflation Injection Valve (The 3% Thermodynamic Cap)
+* **The Vulnerability:** Pumping "startup treats" (from the 20% venture contour) into a local zone faster than physical supply grows triggers immediate price inflation and destroys local industry ("Dutch disease").
+* **The Fix:** Liquidity injection into any region is strictly throttled by verified growth in its physical foundation (**КОТ** — kilowatt-hours, housing square meters, staple food output, and logistics capacity). When physical output stagnates, the rheostat caps local bonus disbursement (a ~3% real annual yield ceiling) and routes excess capital into external **"3+3"** distributed supply chains.
+
+### B. Ban on Discretionary Manual Grants (Anti-Cronyism Firewall)
+* **The Vulnerability:** Any governance body—including the 60+ "Wisdom Tier" council or core maintainers—will eventually succumb to favoritism and backroom deals if allowed to hand-pick grant recipients.
+* **The Fix:** The protocol enforces a strict architectural ban on manual, targeted capital allocation to specific individuals or firms. Governance bodies set **only macro-weights** (e.g., sector ratios within the venture pool), while actual recipients are selected strictly via blind physical contribution metrics (**КОТ**), open simulator stress-tests, and the randomized **"π Madness Quota."**
+
+### C. Public "Black Contour" (Toxicity & Ethics Radar)
+* **The Vulnerability:** System capital must never subsidize actors profiting from war escalation, media panic, or ecological destruction.
+* **The Fix:** The Open AI Oracle maintains a public, auditable exclusion registry (modeled on Norway's Council on Ethics). Any corporation or jurisdiction caught engineering military hysteria or severe biosphere damage is automatically severed from the 20% venture contour, barred from **"3+3"** trade corridors, and flagged as a toxic asset across the network.
+
+> **Calibration Note on КОТ (Current Stage v2.5):**  
+> **КОТ** (*pronounced "KOT"*, from the Russian palindrome *КОТ ↔ ТОК* — tangible physical reality grounded on four paws vs. pure digital/financial current) is an open, dynamically calibrated parameter representing the system's material anchor. At the current stage of the architecture, **КОТ = Real Sector**: physical labor, energy generation, housing, staple production, and raising children. As the protocol scales (orbital industry, bio-engineering, extreme habitats), the scope of КОТ expands dynamically without breaking the core equation.
