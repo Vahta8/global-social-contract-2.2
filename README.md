@@ -5,7 +5,7 @@
 > **An open-source engineering protocol for direct digital democracy, thermodynamic resource balance (80/20 shield), and anti-hype governance.**
 
 ---
-**[🚀 Launch Interactive Simulator (EN)](http://htmlpreview.github.io/?https://github.com/Vahta8/global-social-contract-2.2/blob/main/simulator_en.html)** | **[🚀 Запустить интерактивный симулятор (RU)](http://htmlpreview.github.io/?https://github.com/Vahta8/global-social-contract-2.2/blob/main/simulator_ru.html)**
+**[🚀 Launch Interactive Simulator-2.2(EN)](http://htmlpreview.github.io/?https://github.com/Vahta8/global-social-contract-2.2/blob/main/simulator_en.html)** | **[🚀 Запустить интерактивный симулятор-2.2(RU)](http://htmlpreview.github.io/?https://github.com/Vahta8/global-social-contract-2.2/blob/main/simulator_ru.html)**
 
 ## 1. Core Idea & System Physics
 
