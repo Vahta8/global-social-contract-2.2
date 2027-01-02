@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 import { PROFILES, PRESETS } from './profiles.js';
-import { runSimulation } from './engine.js';
+import { runSimulation, runNorwegianBaseline } from './engine.js';
 import { drawCapitalChart, drawCashflowChart } from './charts.js';
 import { ru } from './i18n/ru.js';
 import { en } from './i18n/en.js';
@@ -14,14 +14,18 @@ const state = {
   calcModeId: 'standard',
   selectedMonth: CONFIG.defaultMonth,
   members: [...PRESETS.special_family],
-  baselineHistory: null, // Для сравнения «Было / Стало»
+  baselineHistory: null, // Для сравнения «Было / Стало» или с Норвежским сценарием
+  compareNorwegian: false,
   toggles: {
     startupTreats: true,
     spaceContour: true,
     floatingPension: true,
     stressInjury: false,
     stressCrisis: false,
-    stressBlackout: false
+    stressBlackout: false,
+    shiftWorkStone: false,
+    relocationBridge: false,
+    piCasinoBet: false
   }
 };
 
@@ -151,6 +155,9 @@ function updateSimulation() {
   const statusEl = document.getElementById('status-banner');
   const activeInjury = state.toggles.stressInjury && m >= 49 && m <= 84;
   const activeCrisis = state.toggles.stressCrisis && m >= 133 && m <= 156;
+  const activeShift = state.toggles.shiftWorkStone && m >= 13 && m <= 72;
+  const activeRelocation = state.toggles.relocationBridge && m >= 96 && m <= 98;
+  const activeCasino = state.toggles.piCasinoBet && m === 120;
 
   if (state.toggles.stressBlackout) {
     statusEl.className = 'status-banner blackout';
@@ -161,12 +168,26 @@ function updateSimulation() {
   } else if (activeCrisis) {
     statusEl.className = 'status-banner warning';
     statusEl.textContent = t('ui.status_crisis');
+  } else if (activeRelocation) {
+    statusEl.className = 'status-banner warning';
+    statusEl.textContent = t('ui.status_relocation');
+  } else if (activeCasino) {
+    statusEl.className = 'status-banner stable';
+    statusEl.textContent = t('ui.status_casino');
+  } else if (activeShift) {
+    statusEl.className = 'status-banner stable';
+    statusEl.textContent = t('ui.status_shift');
   } else if (result.isStable) {
     statusEl.className = 'status-banner stable';
     statusEl.textContent = t('ui.status_stable');
   } else {
     statusEl.className = 'status-banner warning';
     statusEl.textContent = t('ui.status_warning');
+  }
+
+  // Если включено сравнение с Норвежским сценарием — пересчитываем его автоматически
+  if (state.compareNorwegian) {
+    state.baselineHistory = runNorwegianBaseline(state).history;
   }
 
   // Отрисовка графиков
@@ -186,7 +207,6 @@ function updateSimulation() {
 
   window.__lastHistory = result.history;
 }
-
 
 // Экспорт расчётов в CSV (для Excel)
 function exportToCSV() {
@@ -266,30 +286,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Фиксация базовой линии для сравнения «Было / Стало»
   document.getElementById('btn-pin-baseline').onclick = (e) => {
-    if (state.baselineHistory) {
-      state.baselineHistory = null;
-      e.target.classList.remove('active');
-    } else {
-      state.baselineHistory = JSON.parse(JSON.stringify(window.__lastHistory));
-      e.target.classList.add('active');
-    }
-    updateSimulation();
-  };
-
-  // Кнопка выгрузки CSV
-  document.getElementById('btn-export-csv').onclick = exportToCSV;
-
-  // Кнопки пояснительных записок [?]
-  document.querySelectorAll('[data-help]').forEach(btn => {
-    btn.onclick = () => openHelpModal(btn.getAttribute('data-help'));
-  });
-
-  // Закрытие модального окна справки
-  document.getElementById('help-close').onclick = () => {
-    document.getElementById('help-modal').classList.remove('open');
-  };
-
-  window.addEventListener('resize', updateSimulation);
-  applyTranslations();
-});
-
+    state.compareNorwegian = false;
+    const norwBtn = document.getElementById('btn-compare-norwegian');
+	if (norwBtn) norwBtn.classList.remove('active');
+	if (state.baselineHistory) {
+	state.baselineHistory = null;
+	e.target.classList.remove('active');
+	} else {
+	state.baselineHistory = JSON.parse(JSON.stringify(window.__lastHistory));
+	e.target.classList.add('active');
+	}
+	updateSimulation();
+	};
+	// Кнопка сравнения с Норвежским сценарием
+	const btnNorwegian = document.getElementById('btn-compare-norwegian');
+	if (btnNorwegian) {
+	btnNorwegian.onclick = (e) => {
+	state.compareNorwegian = !state.compareNorwegian;
+	if (state.compareNorwegian) {
+	e.target.classList.add('active');
+	const pinBtn = document.getElementById('btn-pin-baseline');
+	if (pinBtn) pinBtn.classList.remove('active');
+	} else {
+	state.baselineHistory = null;
+	e.target.classList.remove('active');
+	}
+	updateSimulation();
+	};
+	}
+	// Кнопка выгрузки CSV
+	document.getElementById('btn-export-csv').onclick = exportToCSV;
+	// Кнопки пояснительных записок [?]
+	document.querySelectorAll('[data-help]').forEach(btn => {
+	btn.onclick = () => openHelpModal(btn.getAttribute('data-help'));
+	});
+	// Закрытие модального окна справки
+	document.getElementById('help-close').onclick = () => {
+	document.getElementById('help-modal').classList.remove('open');
+	};
+	window.addEventListener('resize', updateSimulation);
+	applyTranslations();
+	});

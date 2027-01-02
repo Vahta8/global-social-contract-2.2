@@ -10,7 +10,10 @@ export function runSimulation(state) {
       floatingPension: true,
       stressInjury: false,
       stressCrisis: false,
-      stressBlackout: false
+      stressBlackout: false,
+      shiftWorkStone: false,
+      relocationBridge: false,
+      piCasinoBet: false
     },
     selectedMonth = 180
   } = state;
@@ -126,8 +129,6 @@ export function runSimulation(state) {
     // МОДУЛЬ v2.5: Пряники старта (Фаза 0->1, первые 36 мес.) + Норвежский антиинфляционный клапан 3%
     if (toggles.startupTreats && m <= 36) {
       const rawTreats = 550 * members.length;
-      // Если реальный сектор (КОТ) в семье есть — клапан пропускает полный импульс;
-      // если физического покрытия нет — реостат прикручивает впрыск от инфляционного перегрева
       const kotAnchor = Math.max(kotPhysicalOutput, 1200 * members.length);
       const norwegianValveLimit = kotAnchor * (0.35 + cal.norwegianInjectionCap * 12);
       grossIncome += Math.min(rawTreats, norwegianValveLimit);
@@ -137,7 +138,6 @@ export function runSimulation(state) {
     grossIncome *= (1 - mode.frictionLoss);
 
     // Стресс-тест 1: Тяжёлая травма кормильца (годы 5-7, мес. 49-84)
-    // Принцип «минимума зеркал»: личный 80% Сосуд жизни не обнуляется при травме
     if (toggles.stressInjury && m >= 49 && m <= 84) {
       grossIncome *= 0.88;
       baseExpenses += 450;
@@ -146,6 +146,32 @@ export function runSimulation(state) {
     // Стресс-тест 2: Мировой финансовый кризис на 12-м году (мес. 133-156)
     if (toggles.stressCrisis && m >= 133 && m <= 156) {
       grossIncome *= 0.91;
+    }
+
+    // Стресс-тест 3: Вахта на «камне» (годы 2–6, мес. 13–72)
+    if (toggles.shiftWorkStone && m >= 13 && m <= 72 && kotPhysicalOutput > 0) {
+      const bonus = kotPhysicalOutput * 0.50;
+      grossIncome += bonus;
+      kotPhysicalOutput += bonus;
+      baseExpenses += 250;
+    }
+
+    // Стресс-тест 4: Вынужденная смена юрисдикции («Мост на другой берег», 8-й год, мес. 96–98)
+    if (toggles.relocationBridge && m >= 96 && m <= 98) {
+      grossIncome *= 0.70;
+      const bridgeSubsidy = Math.min(totalVessel * mode.ventureRatio * 0.25, 600);
+      baseExpenses += (600 - bridgeSubsidy);
+    }
+
+    // Стресс-тест 5: Ставка в «Квоту безумия π» (Принцип казино, 10-й год, мес. 120)
+    if (toggles.piCasinoBet && m === 120) {
+      const ventureStake = totalVessel * mode.ventureRatio * 0.15;
+      const isWin = (members.length + totalChildrenCount) % 2 === 1;
+      if (isWin) {
+        totalVessel += ventureStake * 1.8;
+      } else {
+        totalVessel = Math.max(0, totalVessel - ventureStake);
+      }
     }
 
     // Непериодическая пульсация числа Пи (защита от мёртвого замка)
@@ -160,7 +186,7 @@ export function runSimulation(state) {
       totalReversePool += Math.min(monthlyReverse, netCashFlow);
     }
 
-    // Разделение резерва на Щит 80% и Венчурный контур 20% (исправляет выгрузку CSV)
+    // Разделение резерва на Щит 80% и Венчурный контур 20%
     const shieldCapital = totalVessel * mode.shieldRatio;
     const ventureCapital = totalVessel * mode.ventureRatio;
 
@@ -188,5 +214,50 @@ export function runSimulation(state) {
     history,
     snapshot: currentSnapshot,
     isStable
+  };
+}
+
+// Эталонный «Норвежский сценарий»: классический суверенный фонд / госпенсия
+// Без множителей КОТ, без Обратного наследства и без венчурного буфера 20%
+export function runNorwegianBaseline(state) {
+  const norwegianState = {
+    ...state,
+    calcModeId: 'strict',
+    toggles: {
+      ...state.toggles,
+      startupTreats: false,
+      spaceContour: false,
+      floatingPension: false,
+      shiftWorkStone: false,
+      relocationBridge: false,
+      piCasinoBet: false
+    }
+  };
+
+  const baseResult = runSimulation(norwegianState);
+  const cal = CONFIG.calibrationV26;
+
+  let fundVessel = 0;
+  const norwegianHistory = baseResult.history.map((step) => {
+    const classicIncome = Math.round((step.grossIncome - step.reverseInheritanceFlow) * 0.65);
+    const netFlow = classicIncome - step.totalExpenses;
+    fundVessel = Math.max(0, fundVessel * (1 + cal.norwegianInjectionCap / 12) + netFlow);
+
+    return {
+      ...step,
+      totalVessel: Math.round(fundVessel),
+      shieldCapital: Math.round(fundVessel),
+      ventureCapital: 0,
+      cumulativeInheritance: 0,
+      grossIncome: classicIncome,
+      reverseInheritanceFlow: 0,
+      netCashFlow: Math.round(netFlow)
+    };
+  });
+
+  const activeIndex = Math.min(Math.max((state.selectedMonth || 180) - 1, 0), norwegianHistory.length - 1);
+  return {
+    history: norwegianHistory,
+    snapshot: norwegianHistory[activeIndex]
   };
 }

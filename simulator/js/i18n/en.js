@@ -6,7 +6,7 @@ export const en = {
     slider_end: "480 mo. (40 yrs)",
     leg_vessel: "Vessel of Life (80/20)",
     leg_inheritance: "Reverse Inheritance",
-    leg_baseline: "Baseline (Pinned)",
+    leg_baseline: "Baseline / Norwegian Fund",
     leg_inflow: "Gross Inflow",
     leg_expense: "Expenses & Meds",
     leg_rev_flow: "Dividend from Kids",
@@ -18,6 +18,9 @@ export const en = {
     status_blackout: "⚡ 30-DAY BLACKOUT ACTIVE: Grid disconnected. Family autonomously pays for food and medicine via local crypto-chip (NFC/Bluetooth) from reserve",
     status_injury: "🏥 STRESS TEST (Years 5–7): Breadwinner injury (Minimum Mirrors). Medical costs spiked, but the autonomous 80% shield kept the family solvent without bureaucracy.",
     status_crisis: "📉 STRESS TEST (Year 12): Global market crash. Viscous π damping absorbed the shock — instead of a -50% wipeout, inflow dipped only ~9%.",
+    status_shift: "⛏️ HARDSHIP SHIFT ON 'STONE' (Years 2–6): +50% direct bonus to Real Sector (КОТ) accelerates 80% shield growth before returning to 'pillow'.",
+    status_relocation: "🌉 BRIDGE TO OTHER SHORE (Year 8): Relocation. Personal 80% shield stayed intact while the 20% contour funded the 90-day housing gate.",
+    status_casino: "🎲 π MADNESS QUOTA CASINO (Year 10): 15% venture stake wagered on a radical idea (win = dividends, loss = stake absorbed into 80% shield).",
     lang_label: "Language",
     curr_label: "Currency",
     mode_label: "Calculation Mode",
@@ -38,6 +41,9 @@ export const en = {
     tog_injury: "🏥 Stress: Breadwinner Injury (Years 5–7)",
     tog_crisis: "📉 Stress: Global Market Crash (Year 12)",
     tog_blackout: "⚡ Stress: 30-Day Grid Blackout",
+    tog_shift: "⛏️ Bonus: Hardship Shift (+50% КОТ, Years 2–6)",
+    tog_relocation: "🌉 Stress: Relocation / 90-Day Bridge (Year 8)",
+    tog_casino: "🎲 Venture: π Madness Quota Wager (Year 10)",
     family_state: "Family Status",
     year: "Year",
     month: "Month",
@@ -50,6 +56,7 @@ export const en = {
     chart_a_title: "Chart A: Cumulative Capital in Vessel of Life",
     chart_b_title: "Chart B: Gross Inflow vs Mandatory Expenses",
     btn_pin: "📌 Pin Baseline (Compare Before / After)",
+    btn_compare_norwegian: "🇳🇴 Compare vs. Norwegian Scenario",
     btn_csv: "📥 Export Table (CSV)",
     status_stable: "Contour Stable: 80% conservative shield covers basic family expenses.",
     status_warning: "Warning: High load on contour — check reserves or enable dampers."
@@ -140,12 +147,32 @@ export const en = {
     stressCrisis: {
       title: "Stress Test: Global Market Crash (Year 12)",
       desc: "During years 12–13 (months 133–156), markets crash, but the 80% hard-asset shield and viscous π damping limit total inflow dip to ~9%.",
-      example: "Example: Instead of losing half their savings, the family rides out global recession as a smooth wave."
-    },
-    stressBlackout: {
-      title: "Stress Test: 30-Day Grid Blackout",
-      desc: "Simulates total power and network loss. Activates the hardware 30-day offline chip buffer (NFC/Bluetooth).",
-      example: "Example: The family continues paying for food and medicine offline using 1 month of pre-reserved shield funds."
-    }
+	  example: "Example: Instead of losing half their savings, the family rides out global recession as a smooth wave."
+	},
+	stressBlackout: {
+		title: "Stress Test: 30-Day Grid Blackout",
+		desc: "Simulates total power and network loss. Activates the hardware 30-day offline chip buffer (NFC/Bluetooth).",
+		example: "Example: The family continues paying for food and medicine offline using 1 month of pre-reserved shield funds."
+	},
+	shiftWorkStone: {
+		title: "Shift on 'Stone' vs. Life on 'Pillow' (+50% КОТ)",
+		desc: "Direct market hardship bonus for working in harsh climates or remote hubs (Years 2–6, mo. 13–72). Instead of complex latitude math, local projects pay +50% on Real Sector (КОТ) output to build capital fast.",
+		example: "Example: After a 5-year shift at +50%, the family fills its Vessel of Life early and returns to a comfortable region with passive income."
+	},
+	relocationBridge: {
+		title: "Relocation: 'Bridge to the Other Shore' (90-Day Gate)",
+		desc: "Simulates forced migration in Year 8 (mo. 96–98). Your 80% shield and work reputation never reset across borders, while the 20% venture contour covers basic housing and essentials for the first 90 days.",
+		example: "Example: Instead of starting from zero as a refugee, the family bridges the 3-month transition safely without losing savings."
+	},
+	piCasinoBet: {
+		title: "π Madness Quota: 'Casino Rules' Against Spam",
+		desc: "In Year 10 (mo. 120), a member pitches a radical idea past the Oracle by staking 15% of their 20% venture buffer. If it works, they collect 2.8x dividends; if it flops, the stake strengthens the common 80% shield.",
+		example: "Example: No free grants for talkers—every radical pitch is backed by personal skin in the game."
+	},
+		profile_special_child: {
+		title: "Profile: Special Needs Child (3x Shield)",
+		desc: "Triple insurance dome (3x) and direct flow amplification at the source without middlemen (Minimum Mirrors principle).",
+		example: "Example: Elevated rehabilitation costs ($750/mo) are fully covered by the dedicated $1,950/mo shield."
+	}
   }
 };

@@ -50,6 +50,10 @@ export const CONFIG = {
     startupTreats: { startMonth: 1, endMonth: 36, bonusRate: 0.25 },
     injuryStress: { startMonth: 60, endMonth: 84, incomeDrop: 0.60, medCostAdd: 800 },
     globalCrisis: { startMonth: 144, endMonth: 168, marketDrop: 0.35 },
-    blackout30d: { triggerMonth: 200, offlineBufferDays: 30 }
+    blackout30d: { triggerMonth: 200, offlineBufferDays: 30 },
+    // НОВЫЕ СЦЕНАРИИ (v2.7 — 8 предохранителей)
+    shiftWorkStone: { startMonth: 13, endMonth: 72, kotBonus: 1.50, expenseAdd: 250 }, // Вахта 5 лет: +50% к КОТ
+    relocationBridge: { triggerMonth: 96, bridgeMonths: 3, rentBoost: 600 },           // Смена страны на 8-м году + 90-дневный шлюз
+    piCasinoBet: { triggerMonth: 120, stakeRatio: 0.15, winChance: 0.45, rewardMult: 2.8 } // Ставка 15% венчурного контура
   }
 };
