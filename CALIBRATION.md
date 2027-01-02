@@ -72,7 +72,7 @@ The demographic contour operates with a 20–25 year lag (from birth to full eco
 
 ## Crash-Test Defense: 8 Engineering Safeguards
 
-To prevent the protocol from turning into a "digital prison," drowning in bureaucracy, or collapsing during a global crisis, 8 practical safeguards are built into the core. They rely on common sense and personal incentives rather than inspectors or bureaucrats.
+To ensure the protocol functions as a resilient "social mitochondrion" (generating stability for families without bureaucracy or a digital prison), 8 practical safeguards are embedded into its calibration. They rely on common sense and personal incentives rather than bans or inspectors.
 
 ### 1. Verifying Real Work (KOT & $\ominus A$): The Uber + GitHub Model
 * **The Problem:** How do you verify that a doctor actually heals, a builder builds safely, and a coder writes working software without hiring an army of inspectors?
@@ -82,10 +82,10 @@ To prevent the protocol from turning into a "digital prison," drowning in bureau
 * **In Plain Words:** *No paperwork or oversight committees. Do honest work, and the system automatically pays more. Cut corners, and you lose your bonus immediately.*
 
 ### 2. Stationary Factories & Concrete: "Brain in the Cloud, Hands on the Ground"
-* **The Problem:** You cannot pack a factory into a suitcase during a crisis. Local authorities can simply seize physical plants (as seen with foreign factory buyout options in 2022–2026).
+* **The Problem:** You cannot pack a factory into a suitcase during a crisis—local authorities can simply seize physical plants (as seen with foreign factory buyout options in 2022–2026).
 * **The Solution:**
   * **Asset Splitting:** Buildings and machines are just concrete and steel. The real value—firmware, formulas, ERP logistics, and distribution—stays in the protocol's extraterritorial cloud. Seizing a plant leaves authorities with an empty concrete box and bricked machinery.
-  * **Mirror Collateral:** Before building a major facility, the host country locks equivalent liquid collateral (gold, energy hub shares) in a neutral pool. Any expropriation triggers an instant payout from that collateral to affected members.
+  * **Mirror Collateral (Phase 2–3):** Before building a major facility, the host country locks equivalent liquid collateral (gold, energy hub shares) in a neutral pool. Any expropriation triggers an instant payout from that collateral to affected members.
 * **In Plain Words:** *Stealing a factory becomes pointless—without cloud software and logistics, it turns into scrap metal, while the seizing country's deposit immediately compensates the workers.*
 
 ### 3. Escaping Without a Safety Net: "A Bridge to the Other Shore"
@@ -125,4 +125,3 @@ To prevent the protocol from turning into a "digital prison," drowning in bureau
 * **The Problem:** If critical factories and servers belong to one nation or corporation, they will eventually weaponize the "off switch."
 * **The Solution:** Critical nodes are placed in neutral zones (offshore platforms, free ports) and **fractionally owned directly by millions of protocol members worldwide** through their "Vessels of Life." No single state holds veto power.
 * **In Plain Words:** *When a facility belongs simultaneously to millions of ordinary citizens across dozens of countries, any government that attacks it robs its own people and triggers an immediate "Empty Room" exodus.*
-

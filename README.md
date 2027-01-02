@@ -69,6 +69,16 @@ This system is built not on the naive hope that politicians, bankers, and citize
 * **Skin in the Game.** Every governance decision is tied to the voter's personal account: collective hysteria and bad math drain their own future (`0` at the end of the cycle), while cool-headed calculation compounds their share.
 * **Horizon of Honesty (`→ Ø |`).** By the laws of nature, every circuit eventually amortizes to zero. Our goal is not to build an "eternal paradise" (writing laws from 2026 for humans a century from now is like handing a Neanderthal a club and asking him to configure an orbital station), but to build a **reliable 30–50 year launch stage** so humanity survives to reach the next floor.
 
+### The "Social Mitochondria" Principle & Phase Transition Physics (`0/100 → 50/50`)
+
+The protocol is not designed as a "revolutionary virus" trying to overthrow or replace states. In biology, a virus that kills a weak host dies with it, while in a strong host it is wiped out by the immune system. Instead, Global Social Contract operates as a **mitochondrion (endosymbiont)**: it leaves state governance (borders, defense, core laws) intact while generating clean economic resilience (`80/20`) for families and businesses—making strong societies more competitive and preventing weak ones from collapsing during crises.
+
+To avoid launch-stage illusions, system rollout is strictly calibrated to the real balance of power:
+
+* **Phase 0 (`0 / 100` — "Spore / Stealth" Mode):** At ignition, the protocol holds zero infrastructure or political weight. It runs purely as standalone offline code (`simulator_standalone.html`) and personal `80/20` accounting within small trust circles (10–100 families) on top of existing banks and legal assets—zero confrontation, zero political banners.
+* **Phase 1–2 (`5 / 95 → 30 / 70` — "Catalyst & Mycelium" Mode):** Growth into legal mutual-insurance cooperatives, local skill-sharing via blind ratings (KOT), and initial distributed "3+3" nodes.
+* **Phase 3 (`50 / 50` — Full Deterrence Circuit):** Non-military deterrence ("Empty Room" outflow), sovereign collateral pools, and the 48-hour Temperature Veto activate **only** once the network reaches critical mass.
+
 ---
 
 ## 2. Seven Core Mechanisms of the Architecture

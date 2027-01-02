@@ -77,3 +77,19 @@ Pioneers for phase `0 → 1` always emerge at the intersection of **three specif
 3. **High-Voltage Outliers (`ТОК`) — Strategy Gamers, Off-Gridders, and Space Fanatics.** People who feel suffocated in an over-regulated, sterile world and crave a live sandbox for high-stakes engineering and exploration.
 
 **The Ignition Formula:** You don't need to save eight billion people on day one. You only need **a closed pilot loop of 10,000–50,000 pioneers** running an open mutual-insurance and fintech cooperative. Once a live, working counter lights up on their screens, the Economic Magnet turns itself on—and the rest of the world will have to choose between joining the circuit or guarding a rusty switch.
+
+## Real-World Behavioral Cases & Systemic Trap Defenses
+
+### Case 1. The Safety-Net Trap ("A Bridge to the Other Shore")
+* **Reality:** During acute crises and conflicts, only the wealthiest 5–10% with mobile capital leave a country. The remaining 90% stay and adapt not out of loyalty, but out of fear of total reset: migrating in the legacy world means losing housing, pensions, credential recognition, and falling into poverty.
+* **Protocol Solution:** The personal `80%` shield, retirement reserves, and verified work track record (KOT / $\ominus A$ ratings) are bound to the individual's local biometrics—not a national bank or passport. Upon moving to a resonant zone, a member never starts from zero as a disenfranchised refugee. The `20%` venture contour automatically unlocks a "90-Day Landing Gate" (covering basic housing and healthcare backed by the member's own future `80%` shield stream), building a safe bridge to the other shore.
+
+### Case 2. The Stationary Concrete Trap (Lessons from 2022–2026 Buyback Options)
+* **Reality:** You cannot pack a factory into a suitcase. The mass exit of foreign companies and subsequent legal voiding of buyback options in 2022–2026 demonstrated a hard truth: paper property guarantees inside a single jurisdiction evaporate during geopolitical fractures when physical switches and courts remain under unilateral control.
+* **Protocol Solution:** Asset splitting via **"Brain in the Cloud, Hands on the Ground."** Buildings and basic machinery remain depreciating local hardware, while critical firmware, formulas, patents, and ERP distribution stay in the protocol's extraterritorial cloud. Seizing a plant leaves an aggressor with an empty concrete shell and bricked machines, while their pre-locked mirror collateral in a neutral pool (gold, energy hub shares) is immediately liquidated to compensate affected members.
+
+### Case 3. Honest "Reverse Inheritance" & The Age-21 Confirmation Lock
+* **Reality:** Insuring parents against poor outcomes removes the core evolutionary incentive to invest genuine time, love, and care into raising a child. Conversely, giving a teenager a unilateral switch at age 18 creates a risk of adolescent blackmail (*"Buy me a car, or on my birthday I'll redirect my dividend to the neighbor"*).
+* **Protocol Solution:**
+  * **No Bailouts for Neglect:** The protocol does not insure bad parenting. If parents failed to invest time and care, the grown child can redirect their dividend stream to whoever truly raised them (grandparents, coaches, mentors).
+  * **Two-Step Confirmation (Age 18 $\rightarrow$ 21):** To filter out teenage impulses and emotional extortion, any switch made at age 18 requires **re-confirmation at age 21** (after gaining initial adult independence) and can only be assigned to individuals with a verified history of caregiving or mentorship.
