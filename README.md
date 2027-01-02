@@ -110,7 +110,7 @@ To avoid launch-stage illusions, system rollout is strictly calibrated to the re
 * **Three-Phase Distributed Manufacturing ("3+3").** Critical supply chains are mirrored across at least three independent continents to absorb regional shocks and eliminate monopoly blackmail.
 
 ### E. "Reverse Inheritance" & The "Parental Kick" to Space
-* **Efficiency-Based Flow.** Parents receive a micro-dividend from the actual productive output of their adult children. At age 18, a young adult has a one-time right to switch this terminal to whoever actually raised them (grandparents, coaches, adoptive families), cutting off toxic biological parents without court battles.
+* **Output-Based Dividend, Not a Paper Stamp.** Parents earn a direct share from their adult children's real productive output. At 18, a young adult can reassign this terminal to whoever actually raised them (grandparents, coaches, or adoptive parents), bypassing toxic biological parents without court battles—subject to mandatory re-confirmation at age 21 to filter out impulsive choices.
 * **Mentorship Contour for Child-Free Citizens.** Investing time and skills into younger generations unlocks an identical dividend stream in old age.
 * **Space (`∞`) & The "Parental Kick."** Space acts as the primary pressure valve for human drive and passion, while "kids in space" fund retirees back on Earth. To prevent youth from stagnating on the couch inside the 80% shield, financial alignment activates ancient parental instinct: parents themselves will push their kids into orbital engineering clubs (*"Stop idling in VR, go build a lunar refinery—my seaside retirement house won't fund itself!"*).
 
